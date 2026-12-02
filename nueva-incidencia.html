@@ -1,0 +1,103 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Formulario Incidencia - Hotel Fundaula</title> <!-- Заголовок вкладки браузера (взят со скриншота №9) -->
+  <link rel="stylesheet" href="styles.css"> <!-- Подключает наш общий файл стилей styles.css -->
+</head> 
+<body> 
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a> <!-- Скрытая ссылка для клавиатурной навигации (видна по Tab, переносит к main) -->
+
+  <header class="site-header"> <!-- Семантическая шапка сайта (тёмно-синяя полоса) -->
+    <div class="header-container"> <!-- Flex-контейнер шапки: ограничивает ширину и выстраивает элементы в ряд -->
+      <a href="menu.html" class="brand"> <!-- Логотип-ссылка, возвращающая в главное меню -->
+        <svg class="brand__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <!-- Векторная иконка отеля (размер задан в styles.css); aria-hidden прячет её от скринридера -->
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/> <!-- Координаты рисования силуэта здания и окошек -->
+        </svg> <!-- Конец иконки -->
+        <span>HOTEL FUNDAULA</span> <!-- Текстовое название отеля -->
+      </a> <!-- Конец блока логотипа -->
+      <nav class="main-nav" aria-label="Navegación principal"> <!-- Семантический блок главной навигации -->
+        <ul class="main-nav__list"> <!-- Список ссылок меню -->
+          <li><a href="habitaciones.html" class="main-nav__link">Habitaciones</a></li> <!-- Ссылка на раздел номеров -->
+          <li><a href="huespedes.html" class="main-nav__link">Huéspedes</a></li> <!-- Ссылка на раздел гостей -->
+          <li><a href="incidencias.html" class="main-nav__link main-nav__link--active">Incidencias</a></li> <!-- Ссылка на раздел инцидентов; класс --active подсвечивает вкладку янтарным, так как мы создаём инцидент -->
+          <li><a href="reservas.html" class="main-nav__link">Reservas</a></li> <!-- Ссылка на раздел бронирований -->
+        </ul> <!-- Конец списка навигации -->
+      </nav> <!-- Конец блока навигации -->
+      <div class="user-bar"> <!-- Правый блок шапки с пользователем и выходом -->
+        <span class="user-bar__info"><strong>daniH</strong></span> <!-- Имя текущего пользователя (выделено тегом strong) -->
+        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a> <!-- Кнопка выхода на страницу входа -->
+      </div> <!-- Конец блока user-bar -->
+    </div> <!-- Конец контейнера шапки -->
+  </header> <!-- Конец шапки сайта -->
+
+  <main id="contenido-principal" class="main-content"> <!-- Основное содержимое страницы (якорь для skip-link) -->
+    <div class="form-card"> <!-- Центрированная белая карточка формы (ширина до 720px) -->
+      <div class="page-header"> <!-- Заголовочная часть карточки -->
+        <div> <!-- Обёртка для заголовка и подзаголовка -->
+          <h1 class="page-title">Formulario Incidencia</h1> <!-- Главный заголовок страницы -->
+          <p class="page-subtitle">Nueva Incidencia</p> <!-- Подзаголовок формы (со скриншота №9) -->
+        </div> <!-- Конец обёртки заголовков -->
+      </div> <!-- Конец page-header -->
+
+      <form action="incidencias.html" method="get" class="form-grid"> <!-- Форма создания инцидента; action возвращает к списку инцидентов; form-grid строит сетку из 2 колонок -->
+        <div class="form-group"> <!-- 1-я строка сетки, левая колонка -->
+          <label for="numHabitacionIncidencia" class="form-label">Número de la habitación:</label> <!-- Подпись, связанная с select через id="numHabitacionIncidencia" -->
+          <select id="numHabitacionIncidencia" name="numHabitacionIncidencia" class="form-control"> <!-- Выпадающий список номеров (чтобы нельзя было ввести несуществующую комнату); класс form-control даёт единый стиль с input -->
+            <option value="101">101</option> <!-- Вариант выбора: value="101" отправляется на сервер, «101» видит пользователь -->
+            <option value="102">102</option> <!-- Вариант выбора: номер 102 -->
+            <option value="103">103</option> <!-- Вариант выбора: номер 103 -->
+            <option value="201">201</option> <!-- Вариант выбора: номер 201 -->
+            <option value="202">202</option> <!-- Вариант выбора: номер 202 -->
+            <option value="203">203</option> <!-- Вариант выбора: номер 203 -->
+            <option value="301">301</option> <!-- Вариант выбора: номер 301 -->
+          </select> <!-- Конец выпадающего списка номеров -->
+        </div> <!-- Конец поля номера комнаты -->
+
+        <div class="form-group"> <!-- 1-я строка сетки, правая колонка -->
+          <label for="estadoIncidencia" class="form-label">Estado de la incidencia:</label> <!-- Подпись поля статуса инцидента -->
+          <select id="estadoIncidencia" name="estadoIncidencia" class="form-control"> <!-- Выпадающий список статусов инцидента -->
+            <option value="abierta">abierta</option> <!-- Статус «открыта» -->
+            <option value="en_curso">en_curso</option> <!-- Статус «в работе» (значение взято из таблицы на скриншоте №4) -->
+            <option value="cerrada">cerrada</option> <!-- Статус «закрыта» -->
+          </select> <!-- Конец списка статусов -->
+        </div> <!-- Конец поля статуса -->
+
+        <div class="form-group"> <!-- 2-я строка сетки, левая колонка (следующий элемент займёт всю 3-ю строку) -->
+          <label for="prioridadIncidencia" class="form-label">Prioridad de la incidencia:</label> <!-- Подпись поля приоритета -->
+          <select id="prioridadIncidencia" name="prioridadIncidencia" class="form-control"> <!-- Выпадающий список приоритета -->
+            <option value="baja">baja</option> <!-- Низкий приоритет -->
+            <option value="media">media</option> <!-- Средний приоритет -->
+            <option value="alta">alta</option> <!-- Высокий приоритет -->
+          </select> <!-- Конец списка приоритетов -->
+        </div> <!-- Конец поля приоритета -->
+
+        <div class="form-group form-group--full"> <!-- 3-я строка целиком: класс form-group--full (grid-column: 1 / -1) растягивает описание на обе колонки -->
+          <label for="descripcionIncidencia" class="form-label">Descripción de la incidencia:</label> <!-- Подпись поля описания проблемы -->
+          <input type="text" id="descripcionIncidencia" name="descripcionIncidencia" class="form-control"> <!-- Текстовое поле для описания поломки -->
+        </div> <!-- Конец поля описания -->
+
+        <div class="form-group"> <!-- 4-я строка сетки, левая колонка -->
+          <label for="fechaApertura" class="form-label">Fecha apertura:</label> <!-- Подпись даты открытия инцидента -->
+          <input type="date" id="fechaApertura" name="fechaApertura" class="form-control"> <!-- type="date" включает встроенный календарь браузера и маску даты -->
+        </div> <!-- Конец поля даты открытия -->
+
+        <div class="form-group"> <!-- 4-я строка сетки, правая колонка (обе даты аккуратно стоят рядом) -->
+          <label for="fechaCierre" class="form-label">Fecha cierre:</label> <!-- Подпись даты закрытия инцидента -->
+          <input type="date" id="fechaCierre" name="fechaCierre" class="form-control"> <!-- Встроенный календарь для даты закрытия -->
+        </div> <!-- Конец поля даты закрытия -->
+
+        <div class="form-actions form-group--full"> <!-- 5-я строка сетки на всю ширину: панель кнопок управления формой -->
+          <a href="incidencias.html" class="btn btn--secondary">Volver</a> <!-- Кнопка-ссылка возврата в таблицу инцидентов -->
+          <button type="submit" class="btn btn--primary">Guardar</button> <!-- Главная кнопка сохранения формы -->
+        </div> <!-- Конец панели кнопок -->
+      </form> <!-- Конец формы -->
+    </div> <!-- Конец карточки form-card -->
+  </main> <!-- Конец основного контента -->
+
+  <footer class="site-footer"> <!-- Семантический подвал сайта -->
+    Hotel Fundaula &middot; Sistema de Gestión Hotelera <!-- Текст подвала с разделителем-точкой -->
+  </footer> <!-- Конец подвала -->
+</body> <!-- Конец тела страницы -->
+</html> <!-- Конец HTML-документа -->

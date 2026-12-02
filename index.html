@@ -1,0 +1,43 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> <!-- Служебный раздел страницы (метаданные, стили, заголовок вкладки — на самой странице не виден) -->
+  <meta charset="UTF-8"> <!-- Кодировка UTF-8, чтобы корректно отображались испанские буквы с ударениями (á, ó, ñ) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Обязательно для адаптива: задаёт ширину страницы равной ширине экрана устройства (телефона/ПК) в масштабе 1:1 -->
+  <title>Inicio de sesión - Hotel Fundaula</title> 
+  <link rel="stylesheet" href="styles.css"> <!-- Подключает наш внешний файл со всеми стилями дизайна -->
+</head> <!-- Конец служебного раздела head -->
+<body> <!-- Начало видимой части веб-страницы -->
+  <main class="login-layout"> <!-- Семантический тег основного контента; класс login-layout делает тёмный фон и центрирует форму по центру экрана через Flexbox -->
+    <section class="login-card" aria-labelledby="login-title"> <!-- Логическая секция (белая карточка входа); aria-labelledby связывает её с заголовком id="login-title" для программ чтения с экрана -->
+      <div class="login-brand"> <!-- Контейнер-обёртка для логотипа и заголовков в верхней части карточки -->
+        <svg class="login-brand__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <!-- Векторная иконка 48x48px; viewBox 24x24 — сетка координат; fill="none" — без заливки; stroke="currentColor" — цвет линий берётся из CSS; aria-hidden="true" — прячет декоративную иконку от незрячих пользователей -->
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/> <!-- Координаты рисования контура здания отеля и окошек (M — сдвинуть перо, V/h/l — провести линии) -->
+        </svg> <!-- Конец векторной иконки -->
+        <h1 class="login-brand__title">HOTEL FUNDAULA</h1> <!-- Главный заголовок первого уровня (название отеля) -->
+        <h2 id="login-title" class="login-brand__subtitle">Acceso de usuarios</h2> <!-- Подзаголовок второго уровня; id="login-title" нужен для связи с секцией выше -->
+      </div> <!-- Конец блока login-brand -->
+
+      <div id="error-login" class="alert alert--error alert--target" role="alert"> <!-- Скрытый блок ошибки; id="error-login" для вызова по якорю; alert--target прячет его до клика; role="alert" заставляет скринридер сразу зачитать ошибку при появлении -->
+        <div class="alert__content"> <!-- Обёртка для текста ошибки внутри уведомления -->
+          <span>Error, usuario incorrecto, por favor inserte un usuario existente</span> <!-- Точный текст ошибки со старого скриншота №11 -->
+        </div> <!-- Конец alert__content -->
+        <a href="#" class="alert__close" aria-label="Cerrar error">&times;</a> <!-- Кнопка-крестик (&times; = «×»); href="#" сбрасывает якорь и скрывает ошибку; aria-label озвучивает действие для скринридера -->
+      </div> <!-- Конец блока ошибки -->
+
+      <form action="menu.html" method="get" class="form-grid form-grid--single"> <!-- Форма входа; action="menu.html" переходит в меню при отправке; method="get" позволяет переходу работать без сервера; form-grid--single выстраивает поля в 1 колонку через CSS Grid -->
+        <div class="form-group"> <!-- Контейнер для пары «подпись + поле ввода» -->
+          <label for="usuario" class="form-label">Usuario</label> <!-- Подпись поля; for="usuario" привязывает её к input с таким же id -->
+          <input type="text" id="usuario" name="usuario" class="form-control" placeholder="Usuario" required> <!-- Текстовое поле; id для связи с label; name для передачи данных; placeholder — серая подсказка внутри; required — не пустит дальше, если поле пустое -->
+        </div> <!-- Конец группы поля Usuario -->
+        <div class="form-group"> <!-- Контейнер для поля пароля -->
+          <label for="password" class="form-label">Password</label> <!-- Подпись поля пароля, связанная с id="password" -->
+          <input type="password" id="password" name="password" class="form-control" placeholder="Password" required> <!-- type="password" скрывает вводимые символы точками; required делает поле обязательным -->
+        </div> <!-- Конец группы поля Password -->
+        <button type="submit" class="btn btn--primary">Login...</button> <!-- Кнопка отправки формы (type="submit"); классы btn и btn--primary делают её тёмно-синей -->
+      </form> <!-- Конец формы входа -->
+
+      <p class="demo-trigger"><a href="#error-login">Simular error de acceso</a></p> <!-- Вспомогательный абзац со ссылкой на #error-login, чтобы в статическом сайте можно было в один клик показать дизайн ошибки без JavaScript -->
+    </section> <!-- Конец карточки login-card -->
+  </main> <!-- Конец основного содержимого main -->
+</body> <!-- Конец видимой части страницы -->
+</html> 

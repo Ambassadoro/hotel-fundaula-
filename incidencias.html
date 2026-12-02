@@ -1,0 +1,147 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптация под мобильные экраны -->
+  <title>Incidencias - Hotel Fundaula</title> <!-- Заголовок вкладки браузера (скриншот №4) -->
+  <link rel="stylesheet" href="styles.css"> <!-- Подключаем общий файл стилей -->
+</head> 
+<body> 
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a> <!-- Скрытая ссылка для перехода с клавиатуры к main -->
+
+  <header class="site-header"> <!-- Семантическая шапка сайта -->
+    <div class="header-container"> <!-- Flex-контейнер шапки -->
+      <a href="menu.html" class="brand"> <!-- Ссылка-логотип в главное меню -->
+        <svg class="brand__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <!-- Иконка отеля -->
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/> <!-- Контур здания -->
+        </svg> <!-- Конец иконки -->
+        <span>HOTEL FUNDAULA</span> <!-- Название отеля -->
+      </a> <!-- Конец блока логотипа -->
+      <nav class="main-nav" aria-label="Navegación principal"> <!-- Панель навигации -->
+        <ul class="main-nav__list"> <!-- Список ссылок -->
+          <li><a href="habitaciones.html" class="main-nav__link">Habitaciones</a></li> <!-- Номера -->
+          <li><a href="huespedes.html" class="main-nav__link">Huéspedes</a></li> <!-- Гости -->
+          <li><a href="incidencias.html" class="main-nav__link main-nav__link--active" aria-current="page">Incidencias</a></li> <!-- Текущая активная вкладка -->
+          <li><a href="reservas.html" class="main-nav__link">Reservas</a></li> <!-- Бронирования -->
+        </ul> <!-- Конец списка -->
+      </nav> <!-- Конец навигации -->
+      <div class="user-bar"> <!-- Блок пользователя -->
+        <span class="user-bar__info"><strong>daniH</strong></span> <!-- Текущий пользователь -->
+        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a> <!-- Выход -->
+      </div> <!-- Конец user-bar -->
+    </div> <!-- Конец контейнера шапки -->
+  </header> <!-- Конец шапки -->
+
+  <main id="contenido-principal" class="main-content"> <!-- Основной контент -->
+    <div class="page-header"> <!-- Верхняя строка раздела -->
+      <h1 class="page-title">Lista de Incidencias</h1> <!-- Заголовок страницы (скриншот №4) -->
+      <a href="nueva-incidencia.html" class="btn btn--accent">+ Nueva incidencia</a> <!-- Кнопка создания нового инцидента -->
+    </div> <!-- Конец page-header -->
+
+    <div class="table-wrapper"> <!-- Карточка-обёртка таблицы -->
+      <table class="data-table"> <!-- Таблица инцидентов -->
+        <thead> <!-- Шапка таблицы -->
+          <tr> <!-- Строка заголовков -->
+            <th scope="col">ID de la incidencia</th> <!-- Столбец ID инцидента -->
+            <th scope="col">Número de la Habitación</th> <!-- Столбец номера комнаты -->
+            <th scope="col">Estado de la incidencia</th> <!-- Столбец статуса -->
+            <th scope="col">Prioridad de la incidencia</th> <!-- Столбец приоритета -->
+            <th scope="col">Descripción de la incidencia</th> <!-- Столбец описания -->
+            <th scope="col">Fecha apertura</th> <!-- Столбец даты открытия -->
+            <th scope="col">Fecha cierre</th> <!-- Столбец даты закрытия -->
+            <th scope="col">Acciones</th> <!-- Столбец кнопок действий -->
+          </tr> <!-- Конец строки заголовков -->
+        </thead> <!-- Конец шапки таблицы -->
+        <tbody> <!-- Строки данных (все 5 записей со скриншота №4) -->
+          <tr> <!-- Инцидент №1 -->
+            <td data-label="ID de la incidencia">1</td> <!-- ID инцидента -->
+            <td data-label="Número de la Habitación">101</td> <!-- Номер комнаты -->
+            <td data-label="Estado de la incidencia"><span class="badge badge--red">ABIERTA</span></td> <!-- Красный бейдж: открыт -->
+            <td data-label="Prioridad de la incidencia"><span class="badge badge--red">ALTA</span></td> <!-- Красный бейдж: высокий приоритет -->
+            <td data-label="Descripción de la incidencia">Fuga de agua grave en el baño</td> <!-- Описание поломки -->
+            <td data-label="Fecha apertura"><time datetime="2026-05-19">2026-05-19</time></td> <!-- Дата открытия -->
+            <td data-label="Fecha cierre"><time datetime="2026-05-20">2026-05-20</time></td> <!-- Дата закрытия -->
+            <td data-label="Acciones"> <!-- Ячейка кнопок -->
+              <div class="table-actions"> <!-- Flex-контейнер кнопок -->
+                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#incidencias" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки №1 -->
+          <tr> <!-- Инцидент №2 -->
+            <td data-label="ID de la incidencia">2</td> <!-- ID -->
+            <td data-label="Número de la Habitación">102</td> <!-- Комната -->
+            <td data-label="Estado de la incidencia"><span class="badge badge--amber">EN_CURSO</span></td> <!-- Янтарный бейдж: в работе -->
+            <td data-label="Prioridad de la incidencia"><span class="badge badge--amber">MEDIA</span></td> <!-- Янтарный бейдж: средний приоритет -->
+            <td data-label="Descripción de la incidencia">El aire acondicionado no enfría lo suficiente</td> <!-- Описание -->
+            <td data-label="Fecha apertura"><time datetime="2026-05-19">2026-05-19</time></td> <!-- Дата открытия -->
+            <td data-label="Fecha cierre"><time datetime="2026-05-20">2026-05-20</time></td> <!-- Дата закрытия -->
+            <td data-label="Acciones"> <!-- Ячейка кнопок -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#incidencias" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки №2 -->
+          <tr> <!-- Инцидент №3 -->
+            <td data-label="ID de la incidencia">3</td> <!-- ID -->
+            <td data-label="Número de la Habitación">103</td> <!-- Комната -->
+            <td data-label="Estado de la incidencia"><span class="badge badge--gray">CERRADA</span></td> <!-- Серый бейдж: закрыт -->
+            <td data-label="Prioridad de la incidencia"><span class="badge badge--blue">BAJA</span></td> <!-- Синий бейдж: низкий приоритет -->
+            <td data-label="Descripción de la incidencia">Bombilla de la mesita de noche fundida y cambiada</td> <!-- Описание -->
+            <td data-label="Fecha apertura"><time datetime="2026-05-18">2026-05-18</time></td> <!-- Дата открытия -->
+            <td data-label="Fecha cierre"><time datetime="2026-05-22">2026-05-22</time></td> <!-- Дата закрытия -->
+            <td data-label="Acciones"> <!-- Ячейка кнопок -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#incidencias" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки №3 -->
+          <tr> <!-- Инцидент №4 -->
+            <td data-label="ID de la incidencia">4</td> <!-- ID -->
+            <td data-label="Número de la Habitación">201</td> <!-- Комната -->
+            <td data-label="Estado de la incidencia"><span class="badge badge--red">ABIERTA</span></td> <!-- Красный бейдж: открыт -->
+            <td data-label="Prioridad de la incidencia"><span class="badge badge--blue">BAJA</span></td> <!-- Синий бейдж: низкий приоритет -->
+            <td data-label="Descripción de la incidencia">Clavo suelto en cuadro habitación</td> <!-- Описание -->
+            <td data-label="Fecha apertura"><time datetime="2026-05-18">2026-05-18</time></td> <!-- Дата открытия -->
+            <td data-label="Fecha cierre"><time datetime="2026-05-22">2026-05-22</time></td> <!-- Дата закрытия -->
+            <td data-label="Acciones"> <!-- Ячейка кнопок -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#incidencias" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки №4 -->
+          <tr> <!-- Инцидент №6 -->
+            <td data-label="ID de la incidencia">6</td> <!-- ID -->
+            <td data-label="Número de la Habitación">201</td> <!-- Комната -->
+            <td data-label="Estado de la incidencia"><span class="badge badge--gray">CERRADA</span></td> <!-- Серый бейдж: закрыт -->
+            <td data-label="Prioridad de la incidencia"><span class="badge badge--amber">MEDIA</span></td> <!-- Янтарный бейдж: средний приоритет -->
+            <td data-label="Descripción de la incidencia">asdasdasdasd</td> <!-- Тестовая запись со скриншота №4 -->
+            <td data-label="Fecha apertura"><time datetime="2020-12-30">2020-12-30</time></td> <!-- Дата открытия -->
+            <td data-label="Fecha cierre">&mdash;</td> <!-- &mdash; ставит красивое длинное тире «—» вместо пустой ячейки (как на скрине №4) -->
+            <td data-label="Acciones"> <!-- Ячейка кнопок -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#incidencias" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки №6 -->
+        </tbody> <!-- Конец тела таблицы -->
+      </table> <!-- Конец таблицы -->
+    </div> <!-- Конец table-wrapper -->
+
+    <div class="page-footer-actions"> <!-- Нижний блок кнопок -->
+      <a href="menu.html" class="btn btn--secondary">Volver al menú principal</a> <!-- Возврат в главное меню -->
+    </div> <!-- Конец page-footer-actions -->
+  </main> <!-- Конец основного контента -->
+
+  <footer class="site-footer">Hotel Fundaula &middot; Sistema de Gestión Hotelera</footer> <!-- Подвал сайта -->
+</body> 
+</html> 

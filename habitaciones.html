@@ -1,0 +1,171 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптация ширины под мобильные устройства -->
+  <title>Habitaciones - Hotel Fundaula</title> <!-- Заголовок вкладки браузера (скриншот №5) -->
+  <link rel="stylesheet" href="styles.css"> <!-- Подключаем общий файл стилей -->
+</head> 
+<body> 
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a> <!-- Скрытая ссылка для перехода с клавиатуры к main -->
+
+  <header class="site-header"> <!-- Семантическая шапка сайта -->
+    <div class="header-container"> <!-- Flex-контейнер шапки -->
+      <a href="menu.html" class="brand"> <!-- Ссылка-логотип в главное меню -->
+        <svg class="brand__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <!-- Иконка отеля -->
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/> <!-- Контур здания -->
+        </svg> <!-- Конец иконки -->
+        <span>HOTEL FUNDAULA</span> <!-- Название отеля -->
+      </a> <!-- Конец блока логотипа -->
+      <nav class="main-nav" aria-label="Navegación principal"> <!-- Панель навигации -->
+        <ul class="main-nav__list"> <!-- Список ссылок -->
+          <li><a href="habitaciones.html" class="main-nav__link main-nav__link--active" aria-current="page">Habitaciones</a></li> <!-- Текущая активная вкладка -->
+          <li><a href="huespedes.html" class="main-nav__link">Huéspedes</a></li> <!-- Гости -->
+          <li><a href="incidencias.html" class="main-nav__link">Incidencias</a></li> <!-- Инциденты -->
+          <li><a href="reservas.html" class="main-nav__link">Reservas</a></li> <!-- Бронирования -->
+        </ul> <!-- Конец списка -->
+      </nav> <!-- Конец навигации -->
+      <div class="user-bar"> <!-- Блок пользователя -->
+        <span class="user-bar__info"><strong>daniH</strong></span> <!-- Логин сотрудника -->
+        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a> <!-- Выход -->
+      </div> <!-- Конец user-bar -->
+    </div> <!-- Конец контейнера шапки -->
+  </header> <!-- Конец шапки -->
+
+  <main id="contenido-principal" class="main-content"> <!-- Основной контент -->
+    <div class="page-header"> <!-- Верхняя строка раздела -->
+      <h1 class="page-title">Lista de Habitaciones</h1> <!-- Заголовок страницы (скриншот №5) -->
+      <a href="nueva-habitacion.html" class="btn btn--accent">+ Nueva habitación</a> <!-- Кнопка создания нового номера -->
+    </div> <!-- Конец page-header -->
+
+    <div class="table-wrapper"> <!-- Карточка-обёртка таблицы -->
+      <table class="data-table"> <!-- Таблица номеров -->
+        <thead> <!-- Шапка таблицы -->
+          <tr> <!-- Строка заголовков -->
+            <th scope="col">Id de la habitación</th> <!-- ID записи -->
+            <th scope="col">Número de la habitación</th> <!-- Номер комнаты -->
+            <th scope="col">Tipo de la habitación</th> <!-- Тип номера -->
+            <th scope="col">Precio por noche</th> <!-- Цена за ночь -->
+            <th scope="col">Disponibilidad de la habitación</th> <!-- Статус доступности -->
+            <th scope="col">Orientación</th> <!-- Ориентация окон -->
+            <th scope="col">Acciones</th> <!-- Действия -->
+          </tr> <!-- Конец строки заголовков -->
+        </thead> <!-- Конец шапки таблицы -->
+        <tbody> <!-- Строки данных (все 7 номеров со скриншота №5) -->
+          <tr> <!-- Комната 101 -->
+            <td data-label="Id de la habitación">1</td> <!-- ID -->
+            <td data-label="Número de la habitación"><strong>101</strong></td> <!-- Номер выделен жирным для лучшего зрительного поиска -->
+            <td data-label="Tipo de la habitación">INDIVIDUAL</td> <!-- Тип -->
+            <td data-label="Precio por noche">45.50 €</td> <!-- Цена (добавили знак € для наглядности) -->
+            <td data-label="Disponibilidad de la habitación"><span class="badge badge--green">DISPONIBLE</span></td> <!-- Зелёный бейдж: свободна -->
+            <td data-label="Orientación">INTERIOR</td> <!-- Ориентация -->
+            <td data-label="Acciones"> <!-- Ячейка кнопок -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nueva-habitacion.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-habitacion.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#habitaciones" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки 101 -->
+          <tr> <!-- Комната 102 -->
+            <td data-label="Id de la habitación">2</td> <!-- ID -->
+            <td data-label="Número de la habitación"><strong>102</strong></td> <!-- Номер -->
+            <td data-label="Tipo de la habitación">DOBLE</td> <!-- Тип -->
+            <td data-label="Precio por noche">75.00 €</td> <!-- Цена -->
+            <td data-label="Disponibilidad de la habitación"><span class="badge badge--red">OCUPADA</span></td> <!-- Красный бейдж: занята -->
+            <td data-label="Orientación">EXTERIOR</td> <!-- Ориентация -->
+            <td data-label="Acciones"> <!-- Ячейка кнопок -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nueva-habitacion.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-habitacion.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#habitaciones" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки 102 -->
+          <tr> <!-- Комната 103 -->
+            <td data-label="Id de la habitación">3</td> <!-- ID -->
+            <td data-label="Número de la habitación"><strong>103</strong></td> <!-- Номер -->
+            <td data-label="Tipo de la habitación">DOBLE</td> <!-- Тип -->
+            <td data-label="Precio por noche">75.00 €</td> <!-- Цена -->
+            <td data-label="Disponibilidad de la habitación"><span class="badge badge--blue">LIMPIEZA</span></td> <!-- Синий бейдж: уборка -->
+            <td data-label="Orientación">INTERIOR</td> <!-- Ориентация -->
+            <td data-label="Acciones"> <!-- Ячейка кнопок -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nueva-habitacion.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-habitacion.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#habitaciones" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки 103 -->
+          <tr> <!-- Комната 201 -->
+            <td data-label="Id de la habitación">4</td> <!-- ID -->
+            <td data-label="Número de la habitación"><strong>201</strong></td> <!-- Номер -->
+            <td data-label="Tipo de la habitación">SUITE</td> <!-- Тип -->
+            <td data-label="Precio por noche">150.00 €</td> <!-- Цена -->
+            <td data-label="Disponibilidad de la habitación"><span class="badge badge--green">DISPONIBLE</span></td> <!-- Зелёный бейдж: свободна -->
+            <td data-label="Orientación">EXTERIOR</td> <!-- Ориентация -->
+            <td data-label="Acciones"> <!-- Ячейка кнопок -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nueva-habitacion.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-habitacion.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#habitaciones" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки 201 -->
+          <tr> <!-- Комната 202 -->
+            <td data-label="Id de la habitación">5</td> <!-- ID -->
+            <td data-label="Número de la habitación"><strong>202</strong></td> <!-- Номер -->
+            <td data-label="Tipo de la habitación">INDIVIDUAL</td> <!-- Тип -->
+            <td data-label="Precio por noche">50.00 €</td> <!-- Цена -->
+            <td data-label="Disponibilidad de la habitación"><span class="badge badge--amber">MANTENIMIENTO</span></td> <!-- Янтарный бейдж: техобслуживание -->
+            <td data-label="Orientación">INTERIOR</td> <!-- Ориентация -->
+            <td data-label="Acciones"> <!-- Ячейка кнопок -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nueva-habitacion.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-habitacion.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#habitaciones" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки 202 -->
+          <tr> <!-- Комната 203 -->
+            <td data-label="Id de la habitación">6</td> <!-- ID -->
+            <td data-label="Número de la habitación"><strong>203</strong></td> <!-- Номер -->
+            <td data-label="Tipo de la habitación">DOBLE</td> <!-- Тип -->
+            <td data-label="Precio por noche">80.00 €</td> <!-- Цена -->
+            <td data-label="Disponibilidad de la habitación"><span class="badge badge--green">DISPONIBLE</span></td> <!-- Зелёный бейдж: свободна -->
+            <td data-label="Orientación">EXTERIOR</td> <!-- Ориентация -->
+            <td data-label="Acciones"> <!-- Ячейка кнопок -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nueva-habitacion.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-habitacion.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#habitaciones" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки 203 -->
+          <tr> <!-- Комната 301 -->
+            <td data-label="Id de la habitación">7</td> <!-- ID -->
+            <td data-label="Número de la habitación"><strong>301</strong></td> <!-- Номер -->
+            <td data-label="Tipo de la habitación">SUITE</td> <!-- Тип -->
+            <td data-label="Precio por noche">180.00 €</td> <!-- Цена -->
+            <td data-label="Disponibilidad de la habitación"><span class="badge badge--red">OCUPADA</span></td> <!-- Красный бейдж: занята -->
+            <td data-label="Orientación">EXTERIOR</td> <!-- Ориентация -->
+            <td data-label="Acciones"> <!-- Ячейка кнопок -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nueva-habitacion.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-habitacion.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#habitaciones" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки 301 -->
+        </tbody> <!-- Конец тела таблицы -->
+      </table> <!-- Конец таблицы -->
+    </div> <!-- Конец table-wrapper -->
+
+    <div class="page-footer-actions"> <!-- Нижний блок кнопок -->
+      <a href="menu.html" class="btn btn--secondary">Volver al menú principal</a> <!-- Возврат в главное меню -->
+    </div> <!-- Конец page-footer-actions -->
+  </main> <!-- Конец основного контента -->
+
+  <footer class="site-footer">Hotel Fundaula &middot; Sistema de Gestión Hotelera</footer> <!-- Подвал сайта -->
+</body> <!-- Конец тела страницы -->
+</html> <!-- Конец HTML-документа -->

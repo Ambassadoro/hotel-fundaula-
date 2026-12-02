@@ -1,0 +1,92 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптация под экраны устройств -->
+  <title>Formulario Habitación - Hotel Fundaula</title> <!-- Заголовок вкладки браузера (скриншот №8) -->
+  <link rel="stylesheet" href="styles.css"> <!-- Подключаем общий файл стилей -->
+</head> 
+<body> 
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a> <!-- Скрытая ссылка для клавиатурной навигации -->
+
+  <header class="site-header"> <!-- Семантическая шапка сайта -->
+    <div class="header-container"> <!-- Flex-контейнер шапки -->
+      <a href="menu.html" class="brand"> <!-- Ссылка-логотип в главное меню -->
+        <svg class="brand__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <!-- Иконка отеля -->
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/> <!-- Контур отеля -->
+        </svg> <!-- Конец иконки -->
+        <span>HOTEL FUNDAULA</span> <!-- Название отеля -->
+      </a> <!-- Конец логотипа -->
+      <nav class="main-nav" aria-label="Navegación principal"> <!-- Панель навигации -->
+        <ul class="main-nav__list"> <!-- Список ссылок -->
+          <li><a href="habitaciones.html" class="main-nav__link main-nav__link--active">Habitaciones</a></li> <!-- Активная вкладка «Номера» -->
+          <li><a href="huespedes.html" class="main-nav__link">Huéspedes</a></li> <!-- Раздел гостей -->
+          <li><a href="incidencias.html" class="main-nav__link">Incidencias</a></li> <!-- Раздел инцидентов -->
+          <li><a href="reservas.html" class="main-nav__link">Reservas</a></li> <!-- Раздел бронирований -->
+        </ul> <!-- Конец списка -->
+      </nav> <!-- Конец навигации -->
+      <div class="user-bar"> <!-- Блок пользователя -->
+        <span class="user-bar__info"><strong>daniH</strong></span> <!-- Текущий пользователь -->
+        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a> <!-- Кнопка выхода -->
+      </div> <!-- Конец user-bar -->
+    </div> <!-- Конец контейнера шапки -->
+  </header> <!-- Конец шапки -->
+
+  <main id="contenido-principal" class="main-content"> <!-- Основное содержимое страницы -->
+    <div class="form-card"> <!-- Центрированная карточка формы -->
+      <div class="page-header"> <!-- Шапка формы -->
+        <div> <!-- Обёртка заголовков -->
+          <h1 class="page-title">Formulario Habitación</h1> <!-- Главный заголовок (со скриншота №8) -->
+          <p class="page-subtitle">Nueva Habitación</p> <!-- Подзаголовок формы -->
+        </div> <!-- Конец обёртки -->
+      </div> <!-- Конец page-header -->
+
+      <form action="habitaciones.html" method="get" class="form-grid"> <!-- Форма в 2 колонки; после сохранения возвращает в habitaciones.html -->
+        <div class="form-group"> <!-- 1-я строка, левая колонка -->
+          <label for="numeroHabitacion" class="form-label">Número de la habitación:</label> <!-- Подпись номера комнаты -->
+          <input type="text" id="numeroHabitacion" name="numeroHabitacion" class="form-control"> <!-- Поле ввода номера (например, 101) -->
+        </div> <!-- Конец группы номера -->
+
+        <div class="form-group"> <!-- 1-я строка, правая колонка -->
+          <label for="tipoHabitacion" class="form-label">Tipo de la habitación:</label> <!-- Подпись типа номера -->
+          <select id="tipoHabitacion" name="tipoHabitacion" class="form-control"> <!-- Список типов комнат (со скриншотов №5 и №8) -->
+            <option value="Individual">Individual</option> <!-- Одноместный -->
+            <option value="Doble">Doble</option> <!-- Двухместный -->
+            <option value="Suite">Suite</option> <!-- Люкс -->
+          </select> <!-- Конец списка типов -->
+        </div> <!-- Конец группы типа -->
+
+        <div class="form-group"> <!-- 2-я строка, левая колонка -->
+          <label for="precioHabitacion" class="form-label">Precio de la habitación:</label> <!-- Подпись цены за ночь -->
+          <input type="number" id="precioHabitacion" name="precioHabitacion" class="form-control" step="0.01" min="0"> <!-- Числовое поле; step="0.01" позволяет вводить цены с центами (как 45.50), min="0" запрещает минус -->
+        </div> <!-- Конец группы цены -->
+
+        <div class="form-group"> <!-- 2-я строка, правая колонка -->
+          <label for="disponibilidadHabitacion" class="form-label">Disponibilidad de la habitación:</label> <!-- Подпись статуса комнаты -->
+          <select id="disponibilidadHabitacion" name="disponibilidadHabitacion" class="form-control"> <!-- Список доступности (значения из таблицы комнат) -->
+            <option value="disponible">disponible</option> <!-- Свободна -->
+            <option value="ocupada">ocupada</option> <!-- Занята -->
+            <option value="limpieza">limpieza</option> <!-- На уборке -->
+            <option value="mantenimiento">mantenimiento</option> <!-- На техобслуживании -->
+          </select> <!-- Конец списка доступности -->
+        </div> <!-- Конец группы доступности -->
+
+        <div class="form-group form-group--full"> <!-- 3-я строка на всю ширину обеих колонок -->
+          <label for="orientacionHabitacion" class="form-label">Orientación de la habitación:</label> <!-- Подпись расположения окон -->
+          <select id="orientacionHabitacion" name="orientacionHabitacion" class="form-control"> <!-- Список ориентации -->
+            <option value="Interior">Interior</option> <!-- Во двор -->
+            <option value="Exterior">Exterior</option> <!-- На улицу -->
+          </select> <!-- Конец списка ориентации -->
+        </div> <!-- Конец группы ориентации -->
+
+        <div class="form-actions form-group--full"> <!-- 4-я строка на всю ширину: панель кнопок -->
+          <a href="habitaciones.html" class="btn btn--secondary">Volver</a> <!-- Добавлена кнопка возврата (на исходном скриншоте №8 она была потеряна!) -->
+          <button type="submit" class="btn btn--primary">Guardar</button> <!-- Кнопка сохранения -->
+        </div> <!-- Конец панели кнопок -->
+      </form> <!-- Конец формы -->
+    </div> <!-- Конец карточки -->
+  </main> <!-- Конец основного контента -->
+
+  <footer class="site-footer">Hotel Fundaula &middot; Sistema de Gestión Hotelera</footer> <!-- Подвал сайта -->
+</body> 
+</html> 

@@ -1,0 +1,141 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптация ширины под мобильные устройства -->
+  <title>Reservas - Hotel Fundaula</title> <!-- Заголовок вкладки браузера (скриншот №3) -->
+  <link rel="stylesheet" href="styles.css"> <!-- Подключаем общий файл стилей styles.css -->
+</head> 
+<body> 
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a> <!-- Скрытая ссылка для клавиатурной навигации (видна по Tab) -->
+
+  <header class="site-header"> <!-- Семантическая шапка сайта -->
+    <div class="header-container"> <!-- Flex-контейнер шапки -->
+      <a href="menu.html" class="brand"> <!-- Ссылка-логотип в главное меню -->
+        <svg class="brand__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <!-- Иконка отеля -->
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/> <!-- Контур здания -->
+        </svg> <!-- Конец иконки -->
+        <span>HOTEL FUNDAULA</span> <!-- Название отеля -->
+      </a> <!-- Конец блока логотипа -->
+      <nav class="main-nav" aria-label="Navegación principal"> <!-- Блок главной навигации -->
+        <ul class="main-nav__list"> <!-- Список ссылок меню -->
+          <li><a href="habitaciones.html" class="main-nav__link">Habitaciones</a></li> <!-- Раздел номеров -->
+          <li><a href="huespedes.html" class="main-nav__link">Huéspedes</a></li> <!-- Раздел гостей -->
+          <li><a href="incidencias.html" class="main-nav__link">Incidencias</a></li> <!-- Раздел инцидентов -->
+          <li><a href="reservas.html" class="main-nav__link main-nav__link--active" aria-current="page">Reservas</a></li> <!-- Активная вкладка; aria-current="page" сообщает скринридеру, что мы на этой странице -->
+        </ul> <!-- Конец списка -->
+      </nav> <!-- Конец навигации -->
+      <div class="user-bar"> <!-- Блок пользователя -->
+        <span class="user-bar__info"><strong>daniH</strong></span> <!-- Имя сотрудника -->
+        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a> <!-- Кнопка выхода -->
+      </div> <!-- Конец user-bar -->
+    </div> <!-- Конец контейнера шапки -->
+  </header> <!-- Конец шапки -->
+
+  <main id="contenido-principal" class="main-content"> <!-- Основное содержимое (якорь для skip-link) -->
+    <div class="page-header"> <!-- Верхняя строка раздела: заголовок слева, кнопка справа -->
+      <h1 class="page-title">Lista de Reservas</h1> <!-- Главный заголовок страницы (скриншот №3) -->
+      <a href="nueva-reserva.html" class="btn btn--accent">+ Nueva reserva</a> <!-- Янтарная кнопка перехода к форме новой брони -->
+    </div> <!-- Конец page-header -->
+
+    <div class="table-wrapper"> <!-- Белая карточка-обёртка для таблицы (даёт скругления, тень и горизонтальный скролл при необходимости) -->
+      <table class="data-table"> <!-- Семантическая таблица данных -->
+        <thead> <!-- Шапка таблицы (на экране <900px скрывается для превращения строк в карточки) -->
+          <tr> <!-- Строка заголовков -->
+            <th scope="col">Id de la reserva</th> <!-- scope="col" связывает заголовок со всем столбцом ниже -->
+            <th scope="col">Id de la habitación</th> <!-- Заголовок столбца ID комнаты -->
+            <th scope="col">Fecha de entrada</th> <!-- Заголовок даты заезда -->
+            <th scope="col">Fecha de salida</th> <!-- Заголовок даты выезда -->
+            <th scope="col">Id del huésped</th> <!-- Заголовок ID гостя -->
+            <th scope="col">Tipo de pensión</th> <!-- Заголовок типа питания -->
+            <th scope="col">Estado de la reserva</th> <!-- Заголовок статуса брони -->
+            <th scope="col">Número de huéspedes</th> <!-- Заголовок количества гостей -->
+            <th scope="col">Observaciones</th> <!-- Заголовок примечаний -->
+            <th scope="col">Acciones</th> <!-- Заголовок кнопок действий -->
+          </tr> <!-- Конец строки заголовков -->
+        </thead> <!-- Конец шапки таблицы -->
+        <tbody> <!-- Основное тело таблицы со строками данных (все 4 строки со скриншота №3) -->
+          <tr> <!-- Строка брони №1 -->
+            <td data-label="Id de la reserva">1</td> <!-- data-label используется CSS на телефоне для подписи значения слева -->
+            <td data-label="Id de la habitación">1</td> <!-- ID комнаты -->
+            <td data-label="Fecha de entrada"><time datetime="2026-06-01">2026-06-01</time></td> <!-- Тег time хранит точную дату; убрали сырые нули 00:00:00.0 -->
+            <td data-label="Fecha de salida"><time datetime="2026-06-05">2026-06-05</time></td> <!-- Дата выезда -->
+            <td data-label="Id del huésped">1</td> <!-- ID гостя (Fulanito) -->
+            <td data-label="Tipo de pensión">ALOJAMIENTO</td> <!-- Тип питания -->
+            <td data-label="Estado de la reserva"><span class="badge badge--green">CONFIRMADA</span></td> <!-- Зелёный бейдж подтверждённой брони -->
+            <td data-label="Número de huéspedes">1</td> <!-- Количество гостей -->
+            <td data-label="Observaciones">Quiere una habitación individual.</td> <!-- Комментарий -->
+            <td data-label="Acciones"> <!-- Ячейка с кнопками управления -->
+              <div class="table-actions"> <!-- Flex-обёртка, чтобы кнопки не слипались друг с другом -->
+                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Маленькая кнопка просмотра -->
+                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Маленькая кнопка редактирования -->
+                <a href="#reservas" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Отдельная красноватая кнопка удаления (защита от случайного клика) -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки №1 -->
+          <tr> <!-- Строка брони №3 -->
+            <td data-label="Id de la reserva">3</td> <!-- ID брони -->
+            <td data-label="Id de la habitación">4</td> <!-- ID комнаты -->
+            <td data-label="Fecha de entrada"><time datetime="2026-07-01">2026-07-01</time></td> <!-- Дата заезда -->
+            <td data-label="Fecha de salida"><time datetime="2026-07-10">2026-07-10</time></td> <!-- Дата выезда -->
+            <td data-label="Id del huésped">3</td> <!-- ID гостя (Sotanito) -->
+            <td data-label="Tipo de pensión">COMPLETA</td> <!-- Полный пансион -->
+            <td data-label="Estado de la reserva"><span class="badge badge--amber">PENDIENTE</span></td> <!-- Жёлтый/янтарный бейдж ожидания -->
+            <td data-label="Número de huéspedes">2</td> <!-- Количество гостей -->
+            <td data-label="Observaciones">Cliente VIP. Quiere check-in posterior.</td> <!-- Примечание (исправлена опечатка chek-in) -->
+            <td data-label="Acciones"> <!-- Ячейка действий -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#reservas" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки №3 -->
+          <tr> <!-- Строка брони №4 -->
+            <td data-label="Id de la reserva">4</td> <!-- ID брони -->
+            <td data-label="Id de la habitación">7</td> <!-- ID комнаты -->
+            <td data-label="Fecha de entrada"><time datetime="2026-06-20">2026-06-20</time></td> <!-- Дата заезда -->
+            <td data-label="Fecha de salida"><time datetime="2026-06-25">2026-06-25</time></td> <!-- Дата выезда -->
+            <td data-label="Id del huésped">4</td> <!-- ID гостя (Menganita) -->
+            <td data-label="Tipo de pensión">ALOJAMIENTO</td> <!-- Тип питания -->
+            <td data-label="Estado de la reserva"><span class="badge badge--green">CONFIRMADA</span></td> <!-- Зелёный бейдж -->
+            <td data-label="Número de huéspedes">1</td> <!-- Количество гостей -->
+            <td data-label="Observaciones">Quiere servicio de desayuno en cama</td> <!-- Примечание -->
+            <td data-label="Acciones"> <!-- Ячейка действий -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#reservas" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки №4 -->
+          <tr> <!-- Строка брони №5 -->
+            <td data-label="Id de la reserva">5</td> <!-- ID брони -->
+            <td data-label="Id de la habitación">3</td> <!-- ID комнаты -->
+            <td data-label="Fecha de entrada"><time datetime="2026-08-12">2026-08-12</time></td> <!-- Дата заезда -->
+            <td data-label="Fecha de salida"><time datetime="2026-08-19">2026-08-19</time></td> <!-- Дата выезда -->
+            <td data-label="Id del huésped">1</td> <!-- ID гостя (Fulanito) -->
+            <td data-label="Tipo de pensión">MEDIA</td> <!-- Полупансион -->
+            <td data-label="Estado de la reserva"><span class="badge badge--red">CANCELADA</span></td> <!-- Красный бейдж отменённой брони -->
+            <td data-label="Número de huéspedes">2</td> <!-- Количество гостей -->
+            <td data-label="Observaciones">Cancelada por motivos personales.</td> <!-- Примечание -->
+            <td data-label="Acciones"> <!-- Ячейка действий -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#reservas" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки №5 -->
+        </tbody> <!-- Конец тела таблицы -->
+      </table> <!-- Конец таблицы -->
+    </div> <!-- Конец обёртки table-wrapper -->
+
+    <div class="page-footer-actions"> <!-- Нижний блок кнопок страницы -->
+      <a href="menu.html" class="btn btn--secondary">Volver al menú principal</a> <!-- Кнопка возврата в главное меню -->
+    </div> <!-- Конец page-footer-actions -->
+  </main> <!-- Конец основного контента -->
+
+  <footer class="site-footer">Hotel Fundaula &middot; Sistema de Gestión Hotelera</footer> <!-- Подвал сайта -->
+</body> <!-- Конец тела страницы -->
+</html> <!-- Конец HTML-документа -->

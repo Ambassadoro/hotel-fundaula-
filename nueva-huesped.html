@@ -1,0 +1,98 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Formulario Huéspedes - Hotel Fundaula</title> <!-- Заголовок вкладки браузера (исправлено ударение в слове Huéspedes) -->
+  <link rel="stylesheet" href="styles.css"> <!-- Подключение общего файла со стилями -->
+</head>
+<body> 
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a> <!-- Скрытая ссылка для клавиатурной навигации (появляется по нажатию Tab и переносит к main) -->
+
+  <header class="site-header"> <!-- Семантическая шапка сайта (тёмно-синяя полоса сверху) -->
+    <div class="header-container"> <!-- Flex-контейнер шапки: выравнивает логотип, меню и блок пользователя в одну линию -->
+      <a href="menu.html" class="brand"> <!-- Логотип-ссылка для быстрого возврата на главную панель -->
+        <svg class="brand__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <!-- Векторная иконка логотипа (размер 30x30px берётся из класса brand__icon в styles.css); aria-hidden скрывает её от скринридера -->
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/> <!-- Координаты контура здания отеля и 4 окошек -->
+        </svg> <!-- Конец SVG-иконки -->
+        <span>HOTEL FUNDAULA</span> <!-- Текстовое название отеля рядом с иконкой -->
+      </a> <!-- Конец блока логотипа -->
+      <nav class="main-nav" aria-label="Navegación principal"> <!-- Семантический блок навигации; aria-label подписывает меню для незрячих пользователей -->
+        <ul class="main-nav__list"> <!-- Список пунктов меню (в CSS выстроен горизонтально без точек) -->
+          <li><a href="habitaciones.html" class="main-nav__link">Habitaciones</a></li> <!-- Ссылка на раздел номеров -->
+          <li><a href="huespedes.html" class="main-nav__link main-nav__link--active">Huéspedes</a></li> <!-- Ссылка на раздел гостей; класс --active подсвечивает её янтарным цветом, показывая, что форма относится к разделу «Huéspedes» -->
+          <li><a href="incidencias.html" class="main-nav__link">Incidencias</a></li> <!-- Ссылка на раздел инцидентов -->
+          <li><a href="reservas.html" class="main-nav__link">Reservas</a></li> <!-- Ссылка на раздел бронирований -->
+        </ul> <!-- Конец списка меню -->
+      </nav> <!-- Конец навигации -->
+      <div class="user-bar"> <!-- Правый блок шапки с данными пользователя и кнопкой выхода -->
+        <span class="user-bar__info"><strong>daniH</strong></span> <!-- Логин текущего сотрудника, выделенный тегом strong -->
+        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a> <!-- Кнопка выхода на экран авторизации -->
+      </div> <!-- Конец блока user-bar -->
+    </div> <!-- Конец контейнера шапки -->
+  </header> <!-- Конец шапки сайта -->
+
+  <main id="contenido-principal" class="main-content"> <!-- Главная область контента; id нужен для работы skip-link -->
+    <div class="form-card"> <!-- Центрированная белая карточка для формы (ширина до 720px, с тенью и отступами) -->
+      <div class="page-header"> <!-- Верхняя зона карточки с заголовками -->
+        <div> <!-- Обёртка для группировки заголовка и подзаголовка -->
+          <h1 class="page-title">Formulario Huésped</h1> <!-- Главный заголовок страницы (уровень h1) -->
+          <p class="page-subtitle">Nuevo Huésped</p> <!-- Подзаголовок формы (взят со скриншота №10) -->
+        </div> <!-- Конец обёртки заголовков -->
+      </div> <!-- Конец блока page-header -->
+
+      <!-- Estado de error de la captura 13 --> <!-- Комментарий-пометка о том, что этот блок повторяет ошибку со скриншота №13 -->
+      <div id="error-huesped" class="alert alert--error alert--target" role="alert"> <!-- Плашка ошибки: скрыта по умолчанию (alert--target) и открывается через :target при переходе на #error-huesped; role="alert" сразу озвучивает её скринридеру -->
+        <div class="alert__content"> <!-- Flex-обёртка для иконки восклицательного знака и текста ошибки -->
+          <svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <!-- Векторная иконка предупреждения (размер 20x20px задаётся классом alert__icon в CSS) -->
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/> <!-- Рисует круг (центр 12,12, радиус 10), вертикальную палочку и точку внутри = знак «!» -->
+          </svg> <!-- Конец иконки ошибки -->
+          <span>Error, si desea actualizar los datos de este huésped es obligatorio que rellene todos los campos. El email es opcional.</span> <!-- Точный текст ошибки валидации со скриншота №13 (исправлены ударения) -->
+        </div> <!-- Конец alert__content -->
+        <a href="#" class="alert__close" aria-label="Cerrar mensaje de error">&times;</a> <!-- Крестик закрытия (&times;); сброс якоря на # снова прячет плашку; aria-label даёт понятную подпись для скринридера -->
+      </div> <!-- Конец блока ошибки -->
+
+      <form action="huespedes.html" method="get" class="form-grid"> <!-- Форма создания гостя; action возвращает в список гостей после сохранения; form-grid делит форму на 2 колонки через CSS Grid -->
+        <div class="form-group"> <!-- Первая ячейка сетки (1-я строка, левая колонка) -->
+          <label for="nombreHuesped" class="form-label">Nombre del huésped:</label> <!-- Подпись поля имени; for="nombreHuesped" связывает её с input ниже -->
+          <input type="text" id="nombreHuesped" name="nombreHuesped" class="form-control"> <!-- Обычное текстовое поле для имени -->
+        </div> <!-- Конец поля Nombre -->
+
+        <div class="form-group"> <!-- Вторая ячейка сетки (1-я строка, правая колонка) -->
+          <label for="apellidosHuesped" class="form-label">Apellidos del huésped:</label> <!-- Подпись поля фамилии -->
+          <input type="text" id="apellidosHuesped" name="apellidosHuesped" class="form-control"> <!-- Текстовое поле для фамилии -->
+        </div> <!-- Конец поля Apellidos -->
+
+        <div class="form-group form-group--full"> <!-- Поле адреса; модификатор form-group--full (grid-column: 1 / -1) растягивает его на всю ширину обеих колонок (2-я строка целиком) -->
+          <label for="direccionHuesped" class="form-label">Dirección del huésped:</label> <!-- Подпись поля адреса -->
+          <input type="text" id="direccionHuesped" name="direccionHuesped" class="form-control"> <!-- Длинное текстовое поле для улицы, дома и квартиры -->
+        </div> <!-- Конец поля Dirección -->
+
+        <div class="form-group"> <!-- 3-я строка, левая колонка -->
+          <label for="telefonoHuesped" class="form-label">Teléfono del huésped:</label> <!-- Подпись поля телефона -->
+          <input type="tel" id="telefonoHuesped" name="telefonoHuesped" class="form-control"> <!-- type="tel" открывает на смартфонах удобную цифровую клавиатуру для ввода номера -->
+        </div> <!-- Конец поля Teléfono -->
+
+        <div class="form-group"> <!-- 3-я строка, правая колонка -->
+          <label for="emailHuesped" class="form-label">Email del huésped:</label> <!-- Подпись поля электронной почты -->
+          <input type="email" id="emailHuesped" name="emailHuesped" class="form-control"> <!-- type="email" показывает клавиатуру с символом «@» на телефоне и проверяет наличие «@» при отправке -->
+        </div> <!-- Конец поля Email -->
+
+        <div class="form-actions form-group--full"> <!-- Панель кнопок на всю ширину обеих колонок (form-group--full); form-actions выравнивает их по краям через Flexbox -->
+          <a href="huespedes.html" class="btn btn--secondary">Volver</a> <!-- Второстепенная кнопка возврата назад к списку гостей -->
+          <button type="submit" class="btn btn--primary">Guardar</button> <!-- Главная кнопка отправки формы -->
+        </div> <!-- Конец панели кнопок -->
+      </form> <!-- Конец формы -->
+
+      <p class="demo-trigger"> <!-- Абзац с демонстрационной ссылкой по центру -->
+        <a href="#error-huesped">Simular error de validación</a> <!-- Ссылка на #error-huesped, чтобы одним кликом показать ошибку валидации со скриншота №13 -->
+      </p> <!-- Конец demo-trigger -->
+    </div> <!-- Конец карточки form-card -->
+  </main> <!-- Конец основного контента -->
+
+  <footer class="site-footer"> <!-- Семантический подвал сайта -->
+    Hotel Fundaula &middot; Sistema de Gestión Hotelera <!-- Текст подвала с разделителем-точкой (&middot;) -->
+  </footer> <!-- Конец подвала -->
+
+</body> <!-- Конец тела страницы -->
+</html> <!-- Конец HTML-документа -->

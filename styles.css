@@ -1,0 +1,522 @@
+:root {                                           /* Главный корень документа (тег <html>), здесь хранятся переменные */
+  --color-primary: #0f172a;                       /* Переменная основного цвета: тёмно-синий в формате HEX */
+  --color-primary-light: #1e293b;                 /* Переменная чуть более светлого синего (для наведения) */
+  --color-accent: #b45309;                        /* Переменная акцентного цвета: тёплый янтарно-золотой */
+  --color-accent-hover: #92400e;                  /* Переменная более тёмного янтарного (для наведения) */
+  --color-bg: #f8fafc;                            /* Переменная цвета фона всей страницы (светло-серый) */
+  --color-surface: #ffffff;                       /* Переменная цвета карточек и таблиц (чисто белый) */
+  --color-border: #cbd5e1;                        /* Переменная цвета рамок у кнопок и полей ввода */
+  --color-border-light: #e2e8f0;                  /* Переменная более светлой рамки (линии в таблице) */
+  --color-text: #0f172a;                          /* Переменная цвета обычного текста (почти чёрный) */
+  --color-text-muted: #475569;                    /* Переменная приглушённого серого текста (подписи) */
+  --badge-green-bg: #dcfce7;                      /* Переменная фона зелёного бейджа статуса */
+  --badge-green-text: #166534;                    /* Переменная цвета текста внутри зелёного бейджа */
+  --badge-amber-bg: #fef3c7;                      /* Переменная фона жёлтого бейджа статуса */
+  --badge-amber-text: #92400e;                    /* Переменная цвета текста внутри жёлтого бейджа */
+  --badge-red-bg: #fee2e2;                        /* Переменная фона красного бейджа статуса */
+  --badge-red-text: #991b1b;                      /* Переменная цвета текста внутри красного бейджа */
+  --badge-blue-bg: #dbeafe;                       /* Переменная фона голубого бейджа статуса */
+  --badge-blue-text: #1e40af;                     /* Переменная цвета текста внутри голубого бейджа */
+  --badge-gray-bg: #e2e8f0;                       /* Переменная фона серого бейджа статуса */
+  --badge-gray-text: #334155;                     /* Переменная цвета текста внутри серого бейджа */
+  --radius-sm: 7px;                               /* Переменная маленького скругления углов (кнопки, поля) */
+  --radius-md: 12px;                              /* Переменная среднего скругления углов (карточки, таблицы) */
+  --radius-lg: 16px;                              /* Переменная большого скругления углов (окно входа) */
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);  /* Лёгкая тень: сдвиг X=0, Y=2px, размытие=6px, прозрачность 6% */
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08); /* Более сильная тень: X=0, Y=6px, размытие=20px, прозрачность 8% */
+}
+
+*,                                                /* Выбрать все теги на странице */
+*::before,                                        /* Выбрать все псевдоэлементы "до" (нужны для ::before в таблице) */
+*::after {                                        /* Выбрать все псевдоэлементы "после" */
+  box-sizing: border-box;                         /* Включает padding и border внутрь ширины элемента (чтобы не распирало) */
+}
+
+html {                                            /* Стили для корневого тега <html> */
+  font-size: 17px;                                /* Задаёт базовый размер шрифта: 1rem теперь равен 17 пикселям */
+}
+
+body {                                            /* Стили для всей видимой страницы (тела документа) */
+  margin: 0;                                      /* Убирает стандартные белые отступы браузера по краям */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* Системный шрифт ОС */
+  background-color: var(--color-bg);              /* Ставит фон страницы, беря цвет из переменной --color-bg */
+  color: var(--color-text);                       /* Ставит цвет текста из переменной --color-text */
+  line-height: 1.55;                              /* Межстрочный интервал: высота строки = 1.55 от размера шрифта */
+  min-height: 100vh;                              /* Минимальная высота = 100% высоты окна экрана (vh = viewport height) */
+  display: flex;                                  /* Включает Flexbox для всего body */
+  flex-direction: column;                         /* Выстраивает детей body (header, main, footer) вертикально в столбик */
+}
+
+.skip-link {                                      /* Стили для скрытой ссылки "Saltar al contenido principal" */
+  position: absolute;                             /* Вырывает ссылку из потока, чтобы двигать её координатами */
+  top: -100px;                                    /* Прячет ссылку на 100px выше верхнего края экрана */
+  left: 1rem;                                     /* Сдвигает на 1rem (17px) от левого края */
+  background: var(--color-primary);               /* Задаёт тёмно-синий фон */
+  color: #ffffff;                                 /* Задаёт белый цвет текста */
+  padding: 0.65rem 1.1rem;                        /* Внутренний отступ: 0.65rem сверху/снизу, 1.1rem слева/справа */
+  border-radius: var(--radius-sm);                /* Скругляет углы на 7px */
+  z-index: 100;                                   /* Ставит слой поверх всех остальных элементов (слой №100) */
+  text-decoration: none;                          /* Убирает стандартное подчёркивание у ссылки */
+  font-weight: 600;                               /* Делает шрифт полужирным (400 = обычный, 700 = жирный) */
+}
+
+.skip-link:focus {                                /* Срабатывает, когда пользователь добрался до ссылки клавишей Tab */
+  top: 1rem;                                      /* Опускает ссылку вниз на 1rem от верха экрана, делая её видимой */
+}
+
+:focus-visible {                                  /* Срабатывает на любом элементе ТОЛЬКО при переходе с клавиатуры (Tab) */
+  outline: 3px solid var(--color-accent);         /* Рисует внешнюю сплошную оранжевую рамку толщиной 3px */
+  outline-offset: 2px;                            /* Отодвигает эту рамку на 2px от края элемента */
+}
+
+.site-header {                                    /* Стили для верхней шапки <header> */
+  background-color: var(--color-primary);         /* Тёмно-синий фон */
+  color: #ffffff;                                 /* Белый текст внутри шапки */
+  box-shadow: var(--shadow-sm);                   /* Лёгкая тень снизу под шапкой */
+}
+
+.header-container {                               /* Внутренний контейнер шапки, ограничивающий ширину */
+  max-width: 1380px;                              /* Ширина не больше 1380px на широких мониторах */
+  margin: 0 auto;                                 /* Отступы: 0 сверху/снизу, auto слева/справа (центрирует блок) */
+  padding: 1.1rem 2rem;                           /* Внутренние отступы: 1.1rem верх/низ, 2rem право/лево */
+  display: flex;                                  /* Ставит логотип, меню и блок пользователя в одну горизонтальную линию */
+  flex-wrap: wrap;                                /* Разрешает перенос на новую строку, если не хватает ширины */
+  align-items: center;                            /* Выравнивает все блоки в шапке ровно по центру по вертикали */
+  justify-content: space-between;                 /* Раздвигает блоки: первый влево, средний по центру, последний вправо */
+  gap: 1.5rem;                                    /* Минимальный зазор 1.5rem между блоками */
+}
+
+.brand {                                          /* Блок логотипа (иконка + название HOTEL FUNDAULA) */
+  display: inline-flex;                           /* Внутренний Flexbox в строчку по ширине содержимого */
+  align-items: center;                            /* Центрирует иконку и текст по вертикали */
+  gap: 0.85rem;                                   /* Расстояние между иконкой домика и текстом */
+  color: #ffffff;                                 /* Белый цвет текста */
+  text-decoration: none;                          /* Убирает подчёркивание ссылки */
+  font-weight: 700;                               /* Жирный шрифт */
+  font-size: 1.35rem;                             /* Размер текста = 1.35 * 17px (~23px) */
+  letter-spacing: 0.04em;                         /* Увеличивает расстояние между буквами на 4% */
+}
+
+.brand__icon {                                    /* Векторная иконка домика в шапке */
+  width: 44px;                                    /* Ширина иконки 44 пикселя */
+  height: 44px;                                   /* Высота иконки 44 пикселя */
+  color: #f59e0b;                                 /* Золотистый цвет линий иконки */
+  flex-shrink: 0;                                 /* Коэффициент сжатия 0: иконка не сплющится, если станет тесно */
+}
+
+.main-nav__list {                                 /* Список <ul> пунктов меню в шапке */
+  list-style: none;                               /* Убирает точки (маркеры) у пунктов списка */
+  margin: 0;                                      /* Убирает внешние отступы списка */
+  padding: 0;                                     /* Убирает внутренний левый отступ списка */
+  display: flex;                                  /* Выстраивает пункты меню <li> в горизонтальный ряд */
+  flex-wrap: wrap;                                /* Переносит пункты на новую строку на узких экранах */
+  gap: 0.65rem;                                   /* Зазор между кнопками меню */
+}
+
+.main-nav__link {                                 /* Сама ссылка <a> внутри меню */
+  display: inline-block;                          /* Позволяет задавать вертикальные padding для ссылки */
+  padding: 0.6rem 1.1rem;                         /* Внутренние отступы ссылки (делает кликабельную область больше) */
+  color: #e2e8f0;                                 /* Светло-серый цвет текста ссылки */
+  text-decoration: none;                          /* Убирает подчёркивание */
+  border-radius: var(--radius-sm);                /* Скругляет углы на 7px */
+  font-weight: 500;                               /* Средняя толщина шрифта */
+  font-size: 0.98rem;                             /* Размер чуть меньше базового */
+  transition: background-color 0.2s, color 0.2s;  /* Плавная смена фона и цвета за 0.2 секунды */
+}
+
+.main-nav__link:hover {                           /* Состояние ссылки меню при наведении мыши */
+  background-color: var(--color-primary-light);   /* Меняет фон на более светлый синий */
+  color: #ffffff;                                 /* Делает текст чисто белым */
+}
+
+.main-nav__link--active {                         /* Модификатор для текущей открытой вкладки меню */
+  background-color: var(--color-accent);          /* Заливает фон янтарно-золотым цветом */
+  color: #ffffff;                                 /* Белый текст */
+}
+
+.user-bar {                                       /* Правый блок шапки (имя daniH + кнопка выхода) */
+  display: flex;                                  /* Ставит имя и кнопку в один ряд */
+  align-items: center;                            /* Центрирует по вертикали */
+  gap: 1rem;                                      /* Зазор между именем и кнопкой */
+  font-size: 0.95rem;                             /* Размер шрифта 0.95rem */
+}
+
+.user-bar__info { color: #cbd5e1; }               /* Светло-серый цвет надписи пользователя */
+.user-bar__info strong { color: #ffffff; }        /* Чисто белый цвет для жирного имени daniH */
+
+.main-content {                                   /* Главный контейнер <main> со всем содержимым */
+  max-width: 1380px;                              /* Максимальная ширина 1380px */
+  width: 100%;                                    /* На экранах меньше 1380px занимает всю доступную ширину */
+  margin: 0 auto;                                 /* Центрирует контейнер по середине экрана */
+  padding: 2.5rem 2rem;                           /* Отступы внутри контейнера от краёв */
+  flex: 1;                                        /* Заставляет main забирать всё свободное место по высоте (прижимает footer вниз) */
+}
+
+.page-header {                                    /* Верхняя полоса над таблицей/формой (заголовок + кнопка справа) */
+  display: flex;                                  /* Ставит заголовок и кнопку в один ряд */
+  flex-wrap: wrap;                                /* Переносит кнопку вниз, если экран узкий */
+  align-items: center;                            /* Центрирует по вертикали */
+  justify-content: space-between;                 /* Заголовок прижимает влево, кнопку — вправо */
+  gap: 1.25rem;                                   /* Расстояние между ними */
+  margin-bottom: 2rem;                            /* Отступ снизу перед таблицей или формой */
+}
+
+.page-title {                                     /* Главный заголовок страницы <h1> */
+  margin: 0;                                      /* Убирает стандартные отступы у h1 */
+  font-size: 1.9rem;                              /* Крупный размер текста */
+  font-weight: 700;                               /* Жирный шрифт */
+  color: var(--color-primary);                    /* Тёмно-синий цвет */
+}
+
+.page-subtitle {                                  /* Подзаголовок (напр. "Nueva Reserva") */
+  margin: 0.3rem 0 0;                             /* Отступ сверху 0.3rem, по бокам и снизу 0 */
+  color: var(--color-text-muted);                 /* Приглушённый серый цвет */
+  font-size: 1rem;                                /* Обычный размер 1rem */
+}
+
+.btn {                                            /* Базовый стиль для ВСЕХ кнопок на сайте */
+  display: inline-flex;                           /* Flex внутри кнопки для выравнивания текста/плюсика */
+  align-items: center;                            /* Выравнивание по вертикали */
+  justify-content: center;                        /* Выравнивание по горизонтали */
+  gap: 0.5rem;                                    /* Расстояние между элементами внутри кнопки */
+  padding: 0.72rem 1.35rem;                       /* Внутренний размер кнопки */
+  border-radius: var(--radius-sm);                /* Скругление углов 7px */
+  font-size: 0.98rem;                             /* Размер текста кнопки */
+  font-weight: 600;                               /* Полужирный текст */
+  text-decoration: none;                          /* Убирает подчёркивание, если кнопка — это ссылка <a> */
+  cursor: pointer;                                /* Курсор-рука при наведении */
+  border: 1px solid transparent;                  /* Невидимая рамка 1px (чтобы все кнопки были одной высоты) */
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s; /* Плавная анимация наведения */
+  font-family: inherit;                           /* Наследует шрифт от body (тег button сам его не берёт) */
+}
+
+.btn--primary { background-color: var(--color-primary); color: #ffffff; }          /* Синяя главная кнопка */
+.btn--primary:hover { background-color: var(--color-primary-light); }              /* Светлеет при наведении */
+.btn--accent { background-color: var(--color-accent); color: #ffffff; }            /* Оранжевая кнопка (+ Nueva...) */
+.btn--accent:hover { background-color: var(--color-accent-hover); }                /* Темнеет при наведении */
+.btn--secondary { background-color: var(--color-surface); color: var(--color-primary); border-color: var(--color-border); } /* Белая кнопка с серой рамкой */
+.btn--secondary:hover { background-color: var(--color-border-light); }             /* Сереет при наведении */
+
+.btn--outline-light {                             /* Кнопка "Cerrar sesión" на тёмном фоне шапки */
+  background-color: transparent;                  /* Прозрачный фон */
+  color: #ffffff;                                 /* Белый текст */
+  border-color: rgba(255, 255, 255, 0.35);        /* Белая полупрозрачная рамка (прозрачность 35%) */
+  padding: 0.48rem 0.95rem;                       /* Чуть меньше обычной кнопки */
+  font-size: 0.9rem;                              /* Шрифт 0.9rem */
+}
+.btn--outline-light:hover { background-color: rgba(255, 255, 255, 0.12); } /* Лёгкая белая подсветка (12%) при наведении */
+
+.btn--sm { padding: 0.42rem 0.85rem; font-size: 0.86rem; } /* Компактные кнопки для таблиц (Ver, Editar) */
+.btn--danger-outline { background-color: #ffffff; color: #991b1b; border-color: #fecaca; } /* Красная рамка для Eliminar */
+.btn--danger-outline:hover { background-color: #fee2e2; } /* Светло-красная заливка при наведении */
+
+.card {                                           /* Общий класс белой карточки */
+  background-color: var(--color-surface);         /* Белый фон */
+  border: 1px solid var(--color-border-light);    /* Светлая тонкая рамка */
+  border-radius: var(--radius-md);                /* Скругление 12px */
+  box-shadow: var(--shadow-sm);                   /* Лёгкая тень */
+  padding: 2rem;                                  /* Отступ внутри 2rem */
+}
+
+.login-layout {                                   /* Фон и обёртка страницы входа (index.html) */
+  display: flex;                                  /* Включает Flexbox */
+  align-items: center;                            /* Центрирует карточку входа по вертикали */
+  justify-content: center;                        /* Центрирует карточку входа по горизонтали */
+  min-height: 100vh;                              /* Растягивает фон на всю высоту экрана */
+  padding: 2rem;                                  /* Отступ от краёв на маленьких экранах */
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); /* Градиент под углом 135 градусов от тёмно-синего к синему */
+}
+
+.login-card {                                     /* Сама белая карточка входа */
+  width: 100%;                                    /* На телефоне занимает всю доступную ширину */
+  max-width: 460px;                               /* На компьютере не шире 460px */
+  background-color: var(--color-surface);         /* Белый фон */
+  border-radius: var(--radius-lg);                /* Большое скругление углов 16px */
+  box-shadow: var(--shadow-md);                   /* Заметная тень */
+  padding: 2.75rem 2.25rem;                       /* Большие отступы внутри карточки */
+}
+
+.login-brand {                                    /* Верхняя часть карточки входа (логотип и заголовок) */
+  display: flex;                                  /* Включает Flexbox */
+  flex-direction: column;                         /* Ставит иконку, h1 и h2 друг под другом */
+  align-items: center;                            /* Центрирует по горизонтали */
+  text-align: center;                             /* Выравнивает текст по центру */
+  margin-bottom: 2rem;                            /* Отступ снизу перед формой */
+}
+
+.login-brand__icon {                              /* Большая иконка домика на странице входа */
+  width: 68px;                                    /* Ширина 68px */
+  height: 68px;                                   /* Высота 68px */
+  color: var(--color-accent);                     /* Янтарно-золотой цвет */
+  margin-bottom: 0.75rem;                         /* Отступ под иконкой */
+}
+
+.login-brand__title { margin: 0; font-size: 1.65rem; letter-spacing: 0.05em; color: var(--color-primary); } /* Заголовок HOTEL FUNDAULA */
+.login-brand__subtitle { margin: 0.45rem 0 0; color: var(--color-text-muted); font-size: 1.05rem; font-weight: 600; } /* Подзаголовок Acceso de usuarios */
+
+.welcome-banner {                                 /* Плашка "Bienvenido daniH" в menu.html */
+  background-color: var(--color-surface);         /* Белый фон */
+  border: 1px solid var(--color-border-light);    /* Тонкая рамка вокруг */
+  border-left: 6px solid var(--color-accent);     /* Толстая золотая полоска слева (перезаписывает левую рамку) */
+  border-radius: var(--radius-md);                /* Скругление 12px */
+  padding: 2rem;                                  /* Отступы внутри */
+  margin-bottom: 2.25rem;                         /* Отступ снизу до 4 карточек */
+  display: flex;                                  /* Текст слева, кнопка выхода справа */
+  flex-wrap: wrap;                                /* Перенос на узких экранах */
+  align-items: center;                            /* Центрирование по вертикали */
+  justify-content: space-between;                 /* Разносит текст и кнопку по краям */
+  gap: 1.25rem;                                   /* Зазор при переносе */
+  box-shadow: var(--shadow-sm);                   /* Лёгкая тень */
+}
+
+.welcome-banner__title { margin: 0; font-size: 1.65rem; color: var(--color-primary); } /* Текст "Bienvenido daniH" */
+.welcome-banner__role { margin: 0.45rem 0 0; color: var(--color-text-muted); }         /* Текст "Tiene usted permisos..." */
+
+.dashboard-grid {                                 /* Сетка из 4 карточек в menu.html */
+  display: grid;                                  /* Включает CSS Grid */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Авто-колонки: сколько влезет от 260px, остаток делят поровну (1fr) */
+  gap: 1.75rem;                                   /* Расстояние между карточками */
+}
+
+.nav-card {                                       /* Отдельная карточка раздела (Habitaciones, Huéspedes...) */
+  background-color: var(--color-surface);         /* Белый фон */
+  border: 1px solid var(--color-border-light);    /* Светлая рамка */
+  border-radius: var(--radius-md);                /* Скругление 12px */
+  padding: 2rem;                                  /* Отступы внутри */
+  text-decoration: none;                          /* Убирает подчёркивание у ссылки */
+  color: var(--color-text);                       /* Тёмный цвет текста */
+  box-shadow: var(--shadow-sm);                   /* Лёгкая тень */
+  display: flex;                                  /* Внутренний Flexbox */
+  flex-direction: column;                         /* Заголовок и описание друг под другом */
+  gap: 0.85rem;                                   /* Расстояние между заголовком и описанием */
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; /* Плавная анимация */
+}
+
+.nav-card:hover {                                 /* Эффект при наведении на карточку */
+  transform: translateY(-4px);                    /* Сдвигает карточку вверх на 4px */
+  box-shadow: var(--shadow-md);                   /* Усиливает тень */
+  border-color: var(--color-accent);              /* Меняет цвет рамки на золотой */
+}
+
+.nav-card__icon { width: 42px; height: 42px; color: var(--color-accent); } /* Иконка карточки (если есть) */
+.nav-card__title { margin: 0; font-size: 1.3rem; color: var(--color-primary); } /* Название раздела */
+.nav-card__desc { margin: 0; font-size: 0.95rem; color: var(--color-text-muted); } /* Описание раздела */
+
+.table-wrapper {                                  /* Внешняя коробка для таблицы */
+  background-color: var(--color-surface);         /* Белый фон */
+  border: 1px solid var(--color-border-light);    /* Светлая рамка */
+  border-radius: var(--radius-md);                /* Скругление 12px */
+  box-shadow: var(--shadow-sm);                   /* Лёгкая тень */
+  overflow-x: auto;                               /* Добавляет горизонтальную прокрутку только таблице, если не влезла */
+}
+
+.data-table {                                     /* Сама таблица <table> */
+  width: 100%;                                    /* Растягивается на всю ширину обёртки */
+  border-collapse: collapse;                      /* Склеивает двойные границы соседних ячеек в одну линию */
+  text-align: left;                               /* Выравнивает текст во всех ячейках по левому краю */
+  font-size: 0.94rem;                             /* Чуть компактнее шрифт для табличных данных */
+}
+
+.data-table thead { background-color: var(--color-primary); color: #ffffff; } /* Тёмно-синяя шапка таблицы с белым текстом */
+
+.data-table th {                                  /* Заголовки столбцов <th> */
+  padding: 1.05rem 1.25rem;                       /* Отступы внутри ячеек шапки */
+  font-weight: 600;                               /* Полужирный шрифт */
+  white-space: nowrap;                            /* Запрещает переносить слова в заголовках на две строки */
+}
+
+.data-table td {                                  /* Обычные ячейки таблицы <td> */
+  padding: 1.05rem 1.25rem;                       /* Отступы внутри ячеек */
+  border-bottom: 1px solid var(--color-border-light); /* Тонкая разделительная линия снизу под строкой */
+  vertical-align: middle;                         /* Выравнивает текст по центру ячейки по вертикали */
+}
+
+.data-table tbody tr:hover { background-color: #f1f5f9; } /* Подсвечивает строку серым при наведении мыши */
+.data-table tbody tr:last-child td { border-bottom: none; } /* У самой последней строки убирает нижнюю линию */
+
+.table-actions {                                  /* Контейнер кнопок Ver, Editar, Eliminar в таблице */
+  display: flex;                                  /* Ставит кнопки в ряд */
+  flex-wrap: wrap;                                /* Разрешает перенос на узких экранах */
+  gap: 0.6rem;                                    /* Зазор 0.6rem между кнопками */
+}
+
+.badge {                                          /* Овальный бейдж статуса (CONFIRMADA, OCUPADA...) */
+  display: inline-block;                          /* Строчно-блочный элемент, чтобы работали отступы padding */
+  padding: 0.28rem 0.7rem;                        /* Отступы вокруг слова */
+  border-radius: 999px;                           /* Огромное скругление делает края полукруглыми (пилюля) */
+  font-size: 0.8rem;                              /* Мелкий аккуратный шрифт */
+  font-weight: 700;                               /* Жирный шрифт */
+  letter-spacing: 0.02em;                         /* Разрядка букв 2% */
+  text-transform: uppercase;                      /* Автоматически делает все буквы ЗАГЛАВНЫМИ */
+  white-space: nowrap;                            /* Не даёт словам внутри бейджа разрываться */
+}
+
+.badge--green { background-color: var(--badge-green-bg); color: var(--badge-green-text); } /* Зелёный вариант */
+.badge--amber { background-color: var(--badge-amber-bg); color: var(--badge-amber-text); } /* Жёлтый вариант */
+.badge--red   { background-color: var(--badge-red-bg);   color: var(--badge-red-text); }   /* Красный вариант */
+.badge--blue  { background-color: var(--badge-blue-bg);  color: var(--badge-blue-text); }  /* Голубой вариант */
+.badge--gray  { background-color: var(--badge-gray-bg);  color: var(--badge-gray-text); }  /* Серый вариант */
+
+.form-card {                                      /* Белая карточка для форм создания */
+  max-width: 780px;                               /* Ограничение ширины, чтобы форма не растянулась на весь монитор */
+  margin: 0 auto;                                 /* Центрирует карточку по середине страницы */
+  background-color: var(--color-surface);         /* Белый фон */
+  border: 1px solid var(--color-border-light);    /* Тонкая светлая рамка */
+  border-radius: var(--radius-md);                /* Скругление 12px */
+  box-shadow: var(--shadow-sm);                   /* Лёгкая тень */
+  padding: 2.5rem;                                /* Внутренний отступ */
+}
+
+.form-grid {                                      /* Сетка полей внутри формы */
+  display: grid;                                  /* Включает CSS Grid */
+  grid-template-columns: repeat(2, 1fr);          /* Делает ровно 2 равные колонки по 50% (1fr + 1fr) */
+  gap: 1.5rem;                                    /* Зазор между полями */
+}
+
+.form-grid--single {                              /* Вариант сетки для окна логина */
+  grid-template-columns: 1fr;                     /* Только 1 колонка (на 100% ширины) */
+}
+
+.form-group {                                     /* Обёртка одного поля (label + input) */
+  display: flex;                                  /* Включает Flexbox */
+  flex-direction: column;                         /* Ставит подпись над полем ввода */
+  gap: 0.5rem;                                    /* Отступ между подписью и полем */
+}
+
+.form-group--full {                               /* Класс для длинных полей (Observaciones, Dirección, Кнопки) */
+  grid-column: 1 / -1;                            /* Растягивает блок от 1-й линии сетки до последней (-1), то есть на обе колонки */
+}
+
+.form-label { font-weight: 600; font-size: 0.94rem; color: var(--color-primary); } /* Стили подписи <label> */
+
+.form-control {                                   /* Стили самих полей <input> и <select> */
+  width: 100%;                                    /* Поле занимает всю ширину своей колонки */
+  padding: 0.72rem 0.95rem;                       /* Внутренний отступ для текста внутри поля */
+  border: 1px solid var(--color-border);          /* Серая рамка 1px */
+  border-radius: var(--radius-sm);                /* Скругление 7px */
+  font-size: 0.98rem;                             /* Размер вводимого текста */
+  font-family: inherit;                           /* Наследует шрифт страницы */
+  color: var(--color-text);                       /* Тёмный текст */
+  background-color: #ffffff;                      /* Белый фон */
+  transition: border-color 0.2s, box-shadow 0.2s; /* Плавная подсветка при клике в поле */
+}
+
+.form-control:focus {                             /* Когда пользователь нажал в поле и вводит текст */
+  border-color: var(--color-accent);              /* Рамка становится золотой */
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.15);   /* Вокруг поля появляется мягкое золотое свечение толщиной 3px */
+  outline: none;                                  /* Убирает стандартную чёрную рамку браузера */
+}
+
+.form-actions {                                   /* Нижняя строка формы с кнопками Volver и Guardar */
+  margin-top: 2rem;                               /* Отступ сверху от последнего поля */
+  padding-top: 1.5rem;                            /* Внутренний отступ сверху над кнопками */
+  border-top: 1px solid var(--color-border-light);/* Тонкая горизонтальная линия, отделяющая кнопки от полей */
+  display: flex;                                  /* Ставит кнопки в ряд */
+  flex-wrap: wrap;                                /* Перенос на узких экранах */
+  align-items: center;                            /* Выравнивание по центру по вертикали */
+  justify-content: space-between;                 /* Volver слева, Guardar справа */
+  gap: 1.25rem;                                   /* Зазор между кнопками */
+}
+
+.alert {                                          /* Базовый стиль блока уведомления/ошибки */
+  display: flex;                                  /* Текст ошибки слева, крестик закрытия справа */
+  align-items: flex-start;                        /* Прижимает элементы к верхнему краю блока */
+  justify-content: space-between;                 /* Разносит текст и крестик по краям */
+  gap: 1rem;                                      /* Зазор между текстом и крестиком */
+  padding: 1.1rem 1.3rem;                         /* Внутренние отступы */
+  border-radius: var(--radius-sm);                /* Скругление 7px */
+  margin-bottom: 1.5rem;                          /* Отступ снизу перед таблицей или формой */
+  font-size: 0.95rem;                             /* Размер шрифта */
+  font-weight: 500;                               /* Средняя толщина */
+}
+
+.alert--error {                                   /* Красное оформление для ошибок */
+  background-color: #fef2f2;                      /* Очень светлый розовато-белый фон (для высокого контраста!) */
+  color: #991b1b;                                 /* Тёмно-красный читаемый текст */
+  border: 1px solid #fecaca;                      /* Светло-красная рамка */
+  border-left: 5px solid #dc2626;                 /* Толстая ярко-красная полоса слева */
+}
+
+.alert__content { display: flex; align-items: flex-start; gap: 0.75rem; } /* Контейнер текста ошибки */
+.alert__icon { width: 22px; height: 22px; flex-shrink: 0; margin-top: 0.1rem; } /* Иконка ошибки (если добавлена) */
+
+.alert__close {                                   /* Крестик закрытия ошибки "×" */
+  color: #991b1b;                                 /* Тёмно-красный цвет */
+  text-decoration: none;                          /* Без подчёркивания */
+  font-weight: 700;                               /* Жирный */
+  font-size: 1.25rem;                             /* Крупный размер крестика */
+  line-height: 1;                                 /* Высота строки ровно 1 (чтобы не съезжал вверх/вниз) */
+  padding: 0 0.3rem;                              /* Лёгкий отступ по бокам для удобного нажатия */
+}
+
+.alert--target { display: none; }                 /* По умолчанию скрывает блок ошибки полностью */
+.alert--target:target { display: flex; }          /* Когда в URL появляется #id этого блока — делает его видимым (без JS!) */
+
+.demo-trigger { margin-top: 1.25rem; text-align: center; font-size: 0.88rem; color: var(--color-text-muted); } /* Ссылка "Simular error..." */
+.demo-trigger a { color: var(--color-accent); font-weight: 600; } /* Золотой цвет у ссылки-симулятора */
+.page-footer-actions { margin-top: 2rem; display: flex; justify-content: flex-start; } /* Кнопка "Volver al menú principal" под таблицами */
+
+.site-footer {                                    /* Подвал <footer> в самом низу */
+  background-color: var(--color-surface);         /* Белый фон */
+  border-top: 1px solid var(--color-border-light);/* Тонкая линия сверху */
+  padding: 1.25rem 2rem;                          /* Внутренний отступ */
+  text-align: center;                             /* Текст по центру */
+  font-size: 0.88rem;                             /* Мелкий шрифт */
+  color: var(--color-text-muted);                 /* Серый цвет текста */
+}
+
+@media (max-width: 900px) {                       /* Правила, которые включаются, когда ширина экрана 900px или меньше */
+  .data-table thead {                             /* Скрывает шапку таблицы визуально... */
+    position: absolute;                           /* ...вырывает её из потока... */
+    width: 1px;                                   /* ...сжимает ширину до 1 пикселя... */
+    height: 1px;                                  /* ...и высоту до 1 пикселя... */
+    overflow: hidden;                             /* ...обрезает всё, что не влезло в 1px... */
+    clip: rect(0, 0, 0, 0);                       /* ...вырезает видимую область в 0 (но программы для незрячих её всё равно читают!) */
+  }
+
+  .data-table,                                    /* Таблица, tbody, строка tr и ячейка td... */
+  .data-table tbody,
+  .data-table tr,
+  .data-table td {
+    display: block;                               /* ...перестают быть табличными и становятся обычными блоками друг под другом */
+    width: 100%;                                  /* ...растягиваются на 100% ширины карточки */
+  }
+
+  .data-table tr {                                /* Каждая бывшая строка теперь выглядит как отдельная карточка */
+    border-bottom: 2px solid var(--color-border); /* Толстая серая граница между карточками */
+    padding: 0.85rem 0;                           /* Отступы сверху и снизу карточки */
+  }
+
+  .data-table td {                                /* Каждая ячейка внутри мобильной карточки */
+    display: flex;                                /* Включает Flexbox: название слева, значение справа */
+    justify-content: space-between;               /* Разносит их по разным краям */
+    align-items: center;                          /* Выравнивает по центру по вертикали */
+    gap: 1rem;                                    /* Зазор, если текст длинный */
+    text-align: right;                            /* Само значение прижимает вправо */
+    padding: 0.65rem 1.15rem;                     /* Отступы строки */
+    border-bottom: 1px solid var(--color-border-light); /* Тонкая линия между полями внутри карточки */
+  }
+
+  .data-table td::before {                        /* Создаёт виртуальный блок слева внутри каждой ячейки */
+    content: attr(data-label);                    /* Берёт текст из HTML-атрибута data-label="..." и вставляет его сюда */
+    font-weight: 700;                             /* Делает название столбца жирным */
+    color: var(--color-primary);                  /* Тёмно-синий цвет */
+    text-align: left;                             /* Прижимает название влево */
+  }
+
+  .data-table td:last-child { border-bottom: none; } /* У последней строчки внутри карточки убирает нижнюю линию */
+}
+
+@media (max-width: 640px) {                       /* Правила для телефонов (ширина экрана 640px или меньше) */
+  .form-grid {
+    grid-template-columns: 1fr;                   /* Переключает форму из 2 колонок в 1 колонку */
+  }
+
+  .header-container {
+    flex-direction: column;                       /* Ставит логотип, меню и логин в шапке вертикально друг под другом */
+    align-items: flex-start;                      /* Прижимает всё в шапке к левому краю */
+  }
+
+  .main-content { padding: 1.5rem 1rem; }         /* Уменьшает боковые отступы на узком телефоне */
+  .form-card { padding: 1.5rem; }                 /* Уменьшает внутренние отступы формы на телефоне */
+}

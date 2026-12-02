@@ -1,0 +1,106 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптация под мобильные экраны -->
+  <title>Lista de Huéspedes - Hotel Fundaula</title> <!-- Заголовок вкладки браузера (скриншот №6) -->
+  <link rel="stylesheet" href="styles.css"> <!-- Подключаем общий файл стилей -->
+</head> 
+<body> 
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a> <!-- Скрытая ссылка для перехода с клавиатуры к main -->
+
+  <header class="site-header"> <!-- Семантическая шапка сайта -->
+    <div class="header-container"> <!-- Flex-контейнер шапки -->
+      <a href="menu.html" class="brand"> <!-- Ссылка-логотип в главное меню -->
+        <svg class="brand__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <!-- Иконка отеля -->
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/> <!-- Контур здания -->
+        </svg> <!-- Конец иконки -->
+        <span>HOTEL FUNDAULA</span> <!-- Название отеля -->
+      </a> <!-- Конец блока логотипа -->
+      <nav class="main-nav" aria-label="Navegación principal"> <!-- Панель навигации -->
+        <ul class="main-nav__list"> <!-- Список ссылок -->
+          <li><a href="habitaciones.html" class="main-nav__link">Habitaciones</a></li> <!-- Номера -->
+          <li><a href="huespedes.html" class="main-nav__link main-nav__link--active" aria-current="page">Huéspedes</a></li> <!-- Текущая активная вкладка -->
+          <li><a href="incidencias.html" class="main-nav__link">Incidencias</a></li> <!-- Инциденты -->
+          <li><a href="reservas.html" class="main-nav__link">Reservas</a></li> <!-- Бронирования -->
+        </ul> <!-- Конец списка -->
+      </nav> <!-- Конец навигации -->
+      <div class="user-bar"> <!-- Блок пользователя -->
+        <span class="user-bar__info"><strong>daniH</strong></span> <!-- Текущий пользователь -->
+        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a> <!-- Выход -->
+      </div> <!-- Конец user-bar -->
+    </div> <!-- Конец контейнера шапки -->
+  </header> <!-- Конец шапки -->
+
+  <main id="contenido-principal" class="main-content"> <!-- Основной контент -->
+    <div class="page-header"> <!-- Верхняя строка раздела -->
+      <h1 class="page-title">Lista de Huéspedes</h1> <!-- Заголовок страницы (скриншот №6) -->
+      <a href="nuevo-huesped.html" class="btn btn--accent">+ Nuevo huésped</a> <!-- Кнопка создания нового гостя -->
+    </div> <!-- Конец page-header -->
+
+    <div id="error-eliminar" class="alert alert--error alert--target" role="alert"> <!-- Стилизованный блок ошибки (скриншот №12); открывается по #error-eliminar без JS -->
+      <div class="alert__content"> <!-- Обёртка текста ошибки -->
+        <span>Error al eliminar, existen reservas pendientes asociadas a este huésped. Por favor cierre primero dichas reservas antes de borrar el huésped.</span> <!-- Точный текст ошибки со скриншота №12 -->
+      </div> <!-- Конец alert__content -->
+      <a href="#" class="alert__close" aria-label="Cerrar error">&times;</a> <!-- Крестик, сбрасывающий #якорь и скрывающий уведомление -->
+    </div> <!-- Конец блока ошибки -->
+
+    <div class="table-wrapper"> <!-- Карточка-обёртка таблицы -->
+      <table class="data-table"> <!-- Таблица гостей -->
+        <thead> <!-- Шапка таблицы -->
+          <tr> <!-- Строка заголовков -->
+            <th scope="col">ID del huésped</th> <!-- Столбец ID гостя -->
+            <th scope="col">Nombre del huésped</th> <!-- Столбец имени -->
+            <th scope="col">Apellidos del huésped</th> <!-- Столбец фамилии -->
+            <th scope="col">Acciones</th> <!-- Столбец действий -->
+          </tr> <!-- Конец строки заголовков -->
+        </thead> <!-- Конец шапки таблицы -->
+        <tbody> <!-- Строки данных (все 3 гостя со скриншота №6) -->
+          <tr> <!-- Гость ID 1 -->
+            <td data-label="ID del huésped">1</td> <!-- ID -->
+            <td data-label="Nombre del huésped">Fulanito</td> <!-- Имя -->
+            <td data-label="Apellidos del huésped">Perez Martin</td> <!-- Фамилия -->
+            <td data-label="Acciones"> <!-- Ячейка действий -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nuevo-huesped.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nuevo-huesped.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- При клике имитирует ошибку удаления со скриншота №12 -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки ID 1 -->
+          <tr> <!-- Гость ID 3 -->
+            <td data-label="ID del huésped">3</td> <!-- ID -->
+            <td data-label="Nombre del huésped">Sotanito</td> <!-- Имя -->
+            <td data-label="Apellidos del huésped">Lopez Hernandez</td> <!-- Фамилия -->
+            <td data-label="Acciones"> <!-- Ячейка действий -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nuevo-huesped.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nuevo-huesped.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- При клике показывает блок ошибки -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки ID 3 -->
+          <tr> <!-- Гость ID 4 -->
+            <td data-label="ID del huésped">4</td> <!-- ID -->
+            <td data-label="Nombre del huésped">Menganita</td> <!-- Имя -->
+            <td data-label="Apellidos del huésped">Smith Reverte</td> <!-- Фамилия -->
+            <td data-label="Acciones"> <!-- Ячейка действий -->
+              <div class="table-actions"> <!-- Обёртка кнопок -->
+                <a href="nuevo-huesped.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
+                <a href="nuevo-huesped.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
+                <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- При клике показывает блок ошибки -->
+              </div> <!-- Конец table-actions -->
+            </td> <!-- Конец ячейки действий -->
+          </tr> <!-- Конец строки ID 4 -->
+        </tbody> <!-- Конец тела таблицы -->
+      </table> <!-- Конец таблицы -->
+    </div> <!-- Конец table-wrapper -->
+
+    <div class="page-footer-actions"> <!-- Нижний блок кнопок -->
+      <a href="menu.html" class="btn btn--secondary">Volver al menú principal</a> <!-- Возврат в главное меню -->
+    </div> <!-- Конец page-footer-actions -->
+  </main> <!-- Конец основного контента -->
+
+  <footer class="site-footer">Hotel Fundaula &middot; Sistema de Gestión Hotelera</footer> <!-- Подвал сайта -->
+</body>
+</html> 

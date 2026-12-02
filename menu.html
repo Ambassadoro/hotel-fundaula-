@@ -1,0 +1,72 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптация под мобильные экраны: ширина страницы = ширине экрана устройства -->
+  <title>Datos del usuario - Hotel Fundaula</title> <!-- Заголовок вкладки браузера  -->
+  <link rel="stylesheet" href="styles.css"> <!-- Подключает наш общий файл стилей styles.css -->
+</head> 
+<body> 
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a> <!-- Невидимая до нажатия клавиши Tab ссылка; позволяет пользователям клавиатуры перепрыгнуть шапку сразу к основному блоку id="contenido-principal" -->
+
+  <header class="site-header"> <!-- Семантический тег шапки сайта; класс site-header красит её в тёмно-синий цвет -->
+    <div class="header-container"> <!-- Контейнер внутри шапки: ограничивает ширину (1320px) и выстраивает элементы в ряд через Flexbox -->
+      <a href="menu.html" class="brand"> <!-- Логотип-ссылка, возвращающая на главную панель menu.html -->
+        <svg class="brand__icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <!-- Векторная иконка логотипа; width/height задают резервный размер, а в CSS brand__icon уточняет его; aria-hidden="true" скрывает картинку от программ чтения с экрана -->
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/> <!-- Контур отеля, нарисованный по координатам сетки 24x24 -->
+        </svg> <!-- Конец SVG-иконки -->
+        <span>HOTEL FUNDAULA</span> <!-- Строчный тег span с названием отеля (используется вместо h1, так как главный заголовок страницы будет ниже) -->
+      </a> <!-- Конец блока логотипа -->
+
+      <nav class="main-nav" aria-label="Navegación principal"> <!-- Семантический блок главной навигации; aria-label подписывает это меню для скринридеров -->
+        <ul class="main-nav__list"> <!-- Маркированный список пунктов меню (в CSS точки убираются, а пункты выстраиваются в ряд через Flexbox) -->
+          <li><a href="habitaciones.html" class="main-nav__link">Habitaciones</a></li> <!-- Пункт списка: ссылка на страницу номеров -->
+          <li><a href="huespedes.html" class="main-nav__link">Huéspedes</a></li> <!-- Пункт списка: ссылка на страницу гостей (исправлено ударение со старого сайта) -->
+          <li><a href="incidencias.html" class="main-nav__link">Incidencias</a></li> <!-- Пункт списка: ссылка на страницу инцидентов -->
+          <li><a href="reservas.html" class="main-nav__link">Reservas</a></li> <!-- Пункт списка: ссылка на страницу бронирований -->
+        </ul> <!-- Конец списка навигации -->
+      </nav> <!-- Конец блока навигации -->
+
+      <div class="user-bar"> <!-- Правый блок шапки с именем пользователя и кнопкой выхода -->
+        <span class="user-bar__info"><strong>daniH</strong></span> <!-- Имя авторизованного пользователя; strong выделяет его жирным и семантически как важный текст -->
+        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a> <!-- Ссылка выхода, оформленная как прозрачная кнопка со светлой рамкой (ведёт обратно на страницу входа) -->
+      </div> <!-- Конец блока user-bar -->
+    </div> <!-- Конец контейнера шапки -->
+  </header> <!-- Конец шапки сайта -->
+
+  <main id="contenido-principal" class="main-content"> <!-- Главный контент страницы; id="contenido-principal" нужен для работы skip-link; класс main-content центрирует контент и прижимает футер вниз -->
+    <section class="welcome-banner" aria-labelledby="welcome-heading"> <!-- Первая секция — приветственный баннер с янтарной полосой слева; связана с заголовком welcome-heading -->
+      <div> <!-- Обёртка для текста слева, чтобы кнопка «Cerrar sesión» справа стояла отдельным flex-элементом -->
+        <h1 id="welcome-heading" class="welcome-banner__title">Bienvenido daniH</h1> <!-- Главный заголовок страницы (h1 на странице всегда один) -->
+        <p class="welcome-banner__role"> <!-- Абзац со статусом прав доступа -->
+          Tiene usted permisos de: <span class="badge badge--green">RECEPCIONISTA</span> <!-- Строчный тег span с классом badge--green превращает роль в контрастный зелёный бейдж (вместо нечитаемого зелёного текста на розовом) -->
+        </p> <!-- Конец абзаца с ролью -->
+      </div> <!-- Конец текстовой обёртки баннера -->
+      <a href="index.html" class="btn btn--secondary">Cerrar sesión</a> <!-- Дублирующая кнопка выхода на самой панели (сохранена с оригинального скриншота №2) -->
+    </section> <!-- Конец приветственной секции -->
+
+    <section aria-label="Módulos de gestión"> <!-- Вторая секция с карточками разделов; aria-label даёт ей описание для скринридеров, так как отдельного заголовка у секции нет -->
+      <div class="dashboard-grid"> <!-- Контейнер на CSS Grid (repeat(auto-fit, minmax(240px, 1fr))), который сам адаптирует количество колонок под размер экрана -->
+        <a href="habitaciones.html" class="nav-card"> <!-- Вся карточка является единой ссылкой <a>, чтобы удобно кликать в любое место -->
+          <h2 class="nav-card__title">Habitaciones</h2> <!-- Заголовок карточки (уровень h2, так как h1 уже есть выше) -->
+          <p class="nav-card__desc">Consultar disponibilidad, tipos, precios y orientación.</p> <!-- Краткое описание полей, которые есть в разделе номеров -->
+        </a> <!-- Конец карточки Habitaciones -->
+        <a href="huespedes.html" class="nav-card"> <!-- Карточка-ссылка на список гостей -->
+          <h2 class="nav-card__title">Huéspedes</h2> <!-- Заголовок карточки -->
+          <p class="nav-card__desc">Listado, registro y actualización de huéspedes.</p> <!-- Краткое описание функций раздела гостей -->
+        </a> <!-- Конец карточки Huéspedes -->
+        <a href="incidencias.html" class="nav-card"> <!-- Карточка-ссылка на список инцидентов -->
+          <h2 class="nav-card__title">Incidencias</h2> <!-- Заголовок карточки -->
+          <p class="nav-card__desc">Control de averías, prioridades y fechas de cierre.</p> <!-- Краткое описание раздела инцидентов -->
+        </a> <!-- Конец карточки Incidencias -->
+        <a href="reservas.html" class="nav-card"> <!-- Карточка-ссылка на список бронирований -->
+          <h2 class="nav-card__title">Reservas</h2> <!-- Заголовок карточки -->
+          <p class="nav-card__desc">Gestión de entradas, salidas, pensiones y estados.</p> <!-- Краткое описание раздела бронирований -->
+        </a> <!-- Конец карточки Reservas -->
+      </div> <!-- Конец сетки dashboard-grid -->
+    </section> <!-- Конец секции модулей -->
+  </main> 
+
+  <footer class="site-footer">Hotel Fundaula &middot; Sistema de Gestión Hotelera</footer> <!-- Семантический подвал сайта; &middot; — это HTML-код аккуратной точки посередине строки (·) -->
+</body> 
+</html> 
